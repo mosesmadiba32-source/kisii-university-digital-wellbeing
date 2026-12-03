@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Play } from "lucide-react";
 import { HERO, LINKS } from "@/content/landing";
+import ModalLink from "@/components/modals/ModalLink";
 import HeroPhotoPanels from "./HeroPhotoPanels";
 import { HeroWave } from "./Decor";
 
@@ -15,10 +16,10 @@ export default function Hero() {
           </h1>
           <p className="lp-hero-p">{HERO.text}</p>
           <div className="lp-hero-btns">
-            <Link href={LINKS.getStarted} className="lp-btn-primary">
+            <ModalLink to="started" className="lp-btn-primary">
               {HERO.primary}
               <ArrowRight size={22} aria-hidden="true" />
-            </Link>
+            </ModalLink>
             <Link href={LINKS.learnMore} className="lp-btn-outline">
               {HERO.secondary}
               <Play size={16} fill="currentColor" aria-hidden="true" />

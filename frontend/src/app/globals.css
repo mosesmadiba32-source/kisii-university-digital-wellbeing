@@ -272,5 +272,6 @@ body { margin: 0; background: #ffffff; color: var(--ink-900); font-family: "Plus
   .lp-hero-p, .lp-card-text, .lp-step-text { white-space: normal; }
   .lp-card-title { white-space: normal; }
   .lp-footer-line { font-size: 13px; }
+  .lp-footer { padding-bottom: 76px; } /* keeps footer links clear of the floating Need help now button */
   .lp-needhelp { right: 14px; bottom: 14px; width: auto; height: 48px; padding: 0 18px; font-size: 16px; }
 }

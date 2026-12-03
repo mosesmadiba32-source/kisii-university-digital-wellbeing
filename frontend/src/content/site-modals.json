@@ -1,0 +1,85 @@
+{
+  "brand": {
+    "universityLine1": "KISII",
+    "universityLine2": "UNIVERSITY",
+    "productWord1": "Digital",
+    "productWord2": "Wellbeing",
+    "crestAlt": "Kisii University crest"
+  },
+  "signin": {
+    "title": "Sign In to Your Account",
+    "subtitle": "Access your wellbeing tools and resources",
+    "emailPlaceholder": "University Email Address",
+    "passwordPlaceholder": "Password",
+    "rememberMe": "Remember me",
+    "forgotPassword": "Forgot password?",
+    "forgotPasswordUrl": "",
+    "submit": "Sign In",
+    "or": "or",
+    "google": "Continue with Google",
+    "kisii": "Continue with Kisii University",
+    "noAccount": "Don't have an account?",
+    "getStarted": "Get Started"
+  },
+  "started": {
+    "title": "Getting Started",
+    "subtitle": "Your journey to better mental wellbeing begins here.",
+    "steps": [
+      { "title": "Sign Up", "text": "Use your\nuniversity email.", "icon": "mail" },
+      { "title": "Explore", "text": "Check in, browse\nresources or book\na session.", "icon": "laptop" },
+      { "title": "Get Support", "text": "Receive the right\nsupport, when\nyou need it.", "icon": "heart" }
+    ],
+    "safeTitle": "Safe • Confidential • Supportive",
+    "safeText": "Your wellbeing matters. We are here to support you.",
+    "button": "Get Started Now",
+    "learnMore": "Learn more about our wellbeing services"
+  },
+  "terms": {
+    "version": "2026-12-03",
+    "title": "Terms and Conditions",
+    "subtitle": "Please read these terms carefully before using the Kisii University Digital Wellbeing platform.",
+    "sections": [
+      { "title": "Acceptance of Terms", "text": "By accessing and using this platform, you agree to be bound by these Terms and Conditions.", "intro": "", "bullets": [] },
+      { "title": "Purpose and Scope of the Platform", "text": "This platform is provided to support the mental wellbeing of Kisii University students and staff.\nIt must be used responsibly and for its intended purpose.", "intro": "", "bullets": [] },
+      { "title": "User Responsibilities", "text": "", "intro": "You agree to:", "bullets": ["Use the platform respectfully and responsibly.", "Not share harmful, abusive, or misleading content.", "Protect your personal information."] },
+      { "title": "Acceptable Use", "text": "The platform may not be used for any illegal, harmful, or unauthorised activities. Any misuse may result\nin restricted access or further disciplinary action.", "intro": "", "bullets": [] }
+    ],
+    "agree": "I have read and agree to these terms",
+    "close": "Close",
+    "accept": "Accept & Continue"
+  },
+  "about": {
+    "title": "About This Platform",
+    "tagline": "Supporting Your Wellbeing, Empowering Your Future",
+    "intro": "The Kisii University Digital Wellbeing platform is a safe, supportive and\nconfidential space designed to help our students thrive — academically,\nemotionally and socially.",
+    "imageAlt": "Kisii University main campus",
+    "cards": [
+      { "title": "Our Mission", "text": "To promote a healthy,\nsupportive and resilient\nuniversity community.", "icon": "shield-check", "theme": "mint" },
+      { "title": "Our Vision", "text": "A mentally healthy,\nempowered and thriving\nKisii University community.", "icon": "eye", "theme": "sky" },
+      { "title": "What We Offer", "text": "Wellbeing check-ins,\ncounselling support and\nself-help resources.", "icon": "star", "theme": "lavender" },
+      { "title": "For Our Students", "text": "Because your wellbeing\nmatters — always.", "icon": "users", "theme": "peach" }
+    ],
+    "commitmentTitle": "Our Commitment",
+    "commitmentText": "We are committed to providing a secure, inclusive and accessible platform that supports\nyour mental health and personal growth at Kisii University.",
+    "script": "Together for a\nHealthier, Happier You",
+    "footerLeft": "© 2026 Kisii University | ",
+    "footerBold": "Digital Wellbeing.",
+    "footerAfterBold": " All rights reserved.",
+    "footerRight": "Creativity and Innovation to the Next Level"
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "tagline": "Your Privacy, Our Priority",
+    "intro": "At Kisii University Digital Wellbeing, we are committed to protecting\nyour privacy and ensuring your personal information is handled responsibly.",
+    "imageAlt": "Kisii University main campus",
+    "sections": [
+      { "title": "Our Commitment", "icon": "handshake", "text": "Kisii University is dedicated to safeguarding your privacy. We do not store your university email\nin this platform. Instead, we use secure, trusted authentication services (Google or Kisii University)\nto verify your identity and grant you access.", "intro": "", "bullets": [] },
+      { "title": "What We Do", "icon": "shield-check", "text": "We design this platform to provide wellbeing support, resources and guidance. We do not collect,\nstore or share your personal information beyond what is necessary for authentication and service\ndelivery, and only with trusted partners.", "intro": "", "bullets": [] },
+      { "title": "How Your Information is Used", "icon": "gear", "text": "", "intro": "Your information is used solely to:", "bullets": ["Verify your identity and provide secure access", "Deliver personalised wellbeing services", "Improve the platform experience"] },
+      { "title": "Our Privacy Promise", "icon": "shield-lock", "text": "We implement strong security measures and follow best practices to keep your data safe. You\nremain in control of your information, and you can learn more about our practices below.", "intro": "", "bullets": [] }
+    ],
+    "readFull": "Read Full Privacy Policy",
+    "understand": "I Understand",
+    "band": "Your Wellbeing. Our Care."
+  }
+}

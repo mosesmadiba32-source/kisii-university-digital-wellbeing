@@ -1,15 +1,15 @@
-import Link from "next/link";
-import { FOOTER, LINKS } from "@/content/landing";
+import { FOOTER } from "@/content/landing";
+import ModalLink from "@/components/modals/ModalLink";
 
 export default function SiteFooter() {
   return (
     <footer className="lp-footer">
       <p className="lp-footer-line">
-        <Link href={LINKS.terms}>{FOOTER.terms}</Link>
+        <ModalLink to="terms">{FOOTER.terms}</ModalLink>
         <span className="lp-sep" aria-hidden="true">|</span>
-        <Link href={LINKS.privacy}>{FOOTER.privacy}</Link>
+        <ModalLink to="privacy">{FOOTER.privacy}</ModalLink>
         <span className="lp-sep" aria-hidden="true">|</span>
-        <span>{FOOTER.copyright}</span>
+        <ModalLink to="about">{FOOTER.copyright}</ModalLink>
       </p>
     </footer>
   );

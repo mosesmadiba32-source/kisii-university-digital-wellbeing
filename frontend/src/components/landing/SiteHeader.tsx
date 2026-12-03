@@ -1,7 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowRight, UserRound } from "lucide-react";
-import { HEADER, LINKS } from "@/content/landing";
+import { HEADER } from "@/content/landing";
+import ModalLink from "@/components/modals/ModalLink";
 import { HeaderRibbon } from "./Decor";
 
 export default function SiteHeader() {
@@ -28,14 +28,14 @@ export default function SiteHeader() {
           <span className="lp-digital">{HEADER.productWord1}</span>{" "}
           <span className="lp-wellbeing">{HEADER.productWord2}</span>
         </p>
-        <Link href={LINKS.signIn} className="lp-signin" aria-label={HEADER.signIn}>
+        <ModalLink to="signin" className="lp-signin" ariaLabel={HEADER.signIn}>
           <UserRound size={20} fill="currentColor" aria-hidden="true" />
           <span className="lp-signin-text">{HEADER.signIn}</span>
-        </Link>
-        <Link href={LINKS.getStarted} className="lp-hdr-cta">
+        </ModalLink>
+        <ModalLink to="started" className="lp-hdr-cta">
           {HEADER.getStarted}
           <ArrowRight size={18} aria-hidden="true" />
-        </Link>
+        </ModalLink>
       </div>
     </header>
   );
