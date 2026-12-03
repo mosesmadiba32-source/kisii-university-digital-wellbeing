@@ -1,20 +1,23 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, UserRound } from "lucide-react";
 import { HEADER, LINKS } from "@/content/landing";
 import { HeaderRibbon } from "./Decor";
-
-const CREST_FILE: string | null = null; // set to "/brand/kisii-university-crest.png" when the owner supplies the file
 
 export default function SiteHeader() {
   return (
     <header className="lp-header">
       <HeaderRibbon />
       <div className="lp-canvas lp-header-inner">
-        <div className="lp-crest" aria-hidden={CREST_FILE ? undefined : true}>
-          {CREST_FILE && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={CREST_FILE} alt="Kisii University crest" width={78} height={66} />
-          )}
+        <div className="lp-crest">
+          <Image
+            src="/brand/kisii-university-crest.png"
+            alt="Kisii University crest"
+            width={496}
+            height={455}
+            unoptimized
+            priority
+          />
         </div>
         <p className="lp-uni">
           <span>{HEADER.universityLine1}</span>

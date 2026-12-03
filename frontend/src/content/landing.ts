@@ -58,23 +58,21 @@ export const FOOTER = {
 
 export const NEED_HELP = { label: "Need help now", href: LINKS.urgentSupport } as const;
 
-// The four hero photos, in the order the owner set. Never reorder.
+// The four hero photos, shown one at a time in this order. Never reorder.
 export const HERO_PHOTOS = [
   { src: "/images/landing/01-campus-building.png", width: 1536, height: 1024,
-    alt: "Kisii University main campus buildings and grounds on a sunny day", position: "50% 45%" },
+    alt: "Kisii University main campus buildings and grounds on a sunny day", position: "50% 50%", inset: "0" },
   { src: "/images/landing/02-auditorium.png", width: 1600, height: 770,
-    alt: "Students and staff seated in a Kisii University auditorium", position: "50% 50%" },
+    alt: "Students and staff seated in a Kisii University auditorium", position: "50% 40%", inset: "0 -1% 0 0" }, // photo 2 has a thin gold frame line on its right edge; the box extends 1% past the frame so the line stays hidden. The file is not changed.
   { src: "/images/landing/03-workshop.png", width: 1580, height: 770,
-    alt: "Participants at a Kisii University workshop listening to a presenter", position: "72% 50%" },
+    alt: "Participants at a Kisii University workshop listening to a presenter", position: "50% 45%", inset: "0" },
   { src: "/images/landing/04-group-photo.png", width: 1280, height: 840,
-    alt: "Group photo of participants at a Kisii University event", position: "50% 35%" },
+    alt: "Group photo of participants at a Kisii University event", position: "50% 35%", inset: "0" },
 ] as const;
 
 export const HERO_MOTION = {
-  enterDelayMs: 150,   // wait after page load before panel 1 appears
-  enterStaggerMs: 250, // gap between panel 1, 2, 3, 4 appearing
-  enterDurationMs: 700,
-  loop: true,          // false = photos stay still after they appear
-  holdMs: 6000,        // time each arrangement stays on screen
-  fadeMs: 800,         // length of each change
+  firstFadeMs: 800,  // first photo fades in once after page load
+  loop: true,        // false = first photo stays, no slideshow
+  holdMs: 7000,      // each photo stays fully visible for 7 s
+  fadeMs: 1200,      // cross-fade to the next photo takes 1.2 s
 } as const;

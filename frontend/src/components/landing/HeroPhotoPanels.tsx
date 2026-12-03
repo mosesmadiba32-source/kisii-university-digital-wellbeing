@@ -1,4 +1,5 @@
 // src/components/landing/HeroPhotoPanels.tsx
+// Hero slideshow: ONE photo fills the whole photo area at a time.
 "use client";
 
 import Image from "next/image";
@@ -6,31 +7,18 @@ import { useEffect, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { HERO_MOTION, HERO_PHOTOS } from "@/content/landing";
 
-// Measured from the mockup photo area (1041 x 376 px).
-// left / width = panel box inside the photo area.
-// clip = the slanted shape inside that box.
-const PANELS = [
-  { left: "0%",     width: "36.50%", clip: "polygon(31.58% 0, 100% 0, 68.42% 100%, 0 100%)" },
-  { left: "24.98%", width: "32.66%", clip: "polygon(35.29% 0, 100% 0, 64.71% 100%, 0 100%)" },
-  { left: "46.11%", width: "34.58%", clip: "polygon(33.33% 0, 100% 0, 66.67% 100%, 0 100%)" },
-  { left: "69.16%", width: "30.84%", clip: "polygon(37.38% 0, 100% 0, 100% 100%, 0 100%)" },
-] as const;
-
-// Divider lines, in the same 1041 x 376 coordinate space.
-const DIVIDERS = [
-  [120, 0, 0, 376],
-  [380, 0, 260, 376],
-  [600, 0, 480, 376],
-  [840, 0, 720, 376],
-] as const;
-
 export default function HeroPhotoPanels() {
   const count = HERO_PHOTOS.length;
-  const [offset, setOffset] = useState(0);
+  const [slide, setSlide] = useState<{ current: number; previous: number | null }>({
+    current: 0,
+    previous: null,
+  });
+  const { current, previous } = slide;
   const [reduced, setReduced] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
   const [hoverPaused, setHoverPaused] = useState(false);
 
+  // Read the reduced-motion setting after hydration (server and first client render match).
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => setReduced(mq.matches);
@@ -42,10 +30,9 @@ export default function HeroPhotoPanels() {
   useEffect(() => {
     if (!HERO_MOTION.loop || reduced || userPaused || hoverPaused) return;
     const id = window.setInterval(() => {
-      if (document.visibilityState === "visible") {
-        setOffset((o) => (o + 1) % count);
-      }
-    }, HERO_MOTION.holdMs);
+      if (document.visibilityState !== "visible") return;
+      setSlide((s) => ({ previous: s.current, current: (s.current + 1) % count }));
+    }, HERO_MOTION.holdMs + HERO_MOTION.fadeMs);
     return () => window.clearInterval(id);
   }, [reduced, userPaused, hoverPaused, count]);
 
@@ -59,48 +46,42 @@ export default function HeroPhotoPanels() {
       onFocus={() => setHoverPaused(true)}
       onBlur={() => setHoverPaused(false)}
     >
-      {PANELS.map((panel, i) => {
-        const shown = (i + offset) % count; // panel i shows this photo
-        return (
-          <div
-            key={i}
-            className={reduced ? "hero-panel" : "hero-panel hero-panel-enter"}
-            style={{
-              left: panel.left,
-              width: panel.width,
-              clipPath: panel.clip,
-              animationDelay: `${HERO_MOTION.enterDelayMs + i * HERO_MOTION.enterStaggerMs}ms`,
-              animationDuration: `${HERO_MOTION.enterDurationMs}ms`,
-            }}
-          >
-            {HERO_PHOTOS.map((photo, p) => (
+      <div className="hero-frame">
+        {HERO_PHOTOS.map((photo, i) => {
+          const isCurrent = i === current;
+          const isPrevious = i === previous && !isCurrent;
+          const isFirstLoad = isCurrent && previous === null;
+          const className = isCurrent
+            ? isFirstLoad
+              ? "hero-slide is-current is-first"
+              : "hero-slide is-current"
+            : isPrevious
+              ? "hero-slide is-previous"
+              : "hero-slide";
+          return (
+            <div
+              key={photo.src}
+              className={className}
+              style={{
+                inset: photo.inset,
+                animationDuration: `${isFirstLoad ? HERO_MOTION.firstFadeMs : HERO_MOTION.fadeMs}ms`,
+              }}
+              aria-hidden={isCurrent ? undefined : true}
+            >
               <Image
-                key={photo.src}
                 src={photo.src}
-                alt={p === shown ? photo.alt : ""}
-                aria-hidden={p === shown ? undefined : true}
+                alt={isCurrent ? photo.alt : ""}
                 fill
                 unoptimized
-                priority={p === i}
-                sizes="(min-width: 1280px) 400px, 100vw"
-                style={{
-                  objectFit: "cover",
-                  objectPosition: photo.position,
-                  opacity: p === shown ? 1 : 0,
-                  transition: `opacity ${HERO_MOTION.fadeMs}ms ease-in-out`,
-                }}
+                priority={i === 0}
+                loading={i === 0 ? undefined : "eager"}
+                sizes="(min-width: 1280px) 1041px, 100vw"
+                style={{ objectFit: "cover", objectPosition: photo.position }}
               />
-            ))}
-          </div>
-        );
-      })}
-
-      <svg className="hero-dividers" viewBox="0 0 1041 376" preserveAspectRatio="none" aria-hidden="true">
-        {DIVIDERS.map(([x1, y1, x2, y2], i) => (
-          <line key={i} x1={x1} y1={y1} x2={x2} y2={y2}
-            stroke="#ECE8FF" strokeWidth={2} vectorEffect="non-scaling-stroke" />
-        ))}
-      </svg>
+            </div>
+          );
+        })}
+      </div>
 
       {moving && (
         <button
