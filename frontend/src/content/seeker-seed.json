@@ -1,0 +1,315 @@
+{
+  "seeker.nav": {
+    "items": [
+      { "label": "Home", "icon": "home", "href": "/home" },
+      { "label": "Explore", "icon": "compass", "children": [
+        { "label": "The Concern Index", "href": "/explore/concern-index" },
+        { "label": "Wellbeing & Growth", "href": "/explore/wellbeing-growth" },
+        { "label": "Relationships", "href": "/explore/relationships" },
+        { "label": "Psychological Insights", "href": "/explore/psychological-insights" },
+        { "label": "Trending Topics", "href": "/explore/trending" }
+      ] },
+      { "label": "Services", "icon": "settings", "children": [
+        { "label": "Counselling & Support", "href": "/services/counselling" },
+        { "label": "Available Support Options", "href": "/services/options" }
+      ] },
+      { "label": "About", "icon": "info", "children": [
+        { "label": "About Us", "href": "/about-us" },
+        { "label": "Our Expert Advisory Panel", "href": "/about-us/experts" }
+      ] }
+    ],
+    "notificationsLabel": "Notifications",
+    "noNotifications": "No notifications yet.",
+    "accountLabel": "Account",
+    "myRequests": "My Requests",
+    "signOut": "Sign Out",
+    "getHelp": "Get Help"
+  },
+  "seeker.footer": {
+    "contactTitle": "Get in Touch",
+    "email": "support@example.ac.ke",
+    "phone": "+254 700 000 000",
+    "location": "Kisii, Kenya",
+    "quickLinksTitle": "Quick Links",
+    "quickLinks": [
+      { "label": "Home", "href": "/home" },
+      { "label": "Explore", "href": "/explore" },
+      { "label": "Services", "href": "/services" },
+      { "label": "About", "href": "/about-us" }
+    ],
+    "updatesTitle": "Stay Updated",
+    "updatesText": "Get the latest resources and updates.",
+    "updatesPlaceholder": "Enter your email address",
+    "updatesButton": "Subscribe",
+    "updatesConsent": "I agree to receive updates by email.",
+    "updatesThanks": "Thank you. You are subscribed.",
+    "updatesEnabled": true,
+    "copyright": "© 2026 Kisii University. All rights reserved.",
+    "bottomLinks": [
+      { "label": "Privacy Policy", "href": "/privacy" },
+      { "label": "Terms of Use", "href": "/terms" },
+      { "label": "Help Center", "href": "/services/options" }
+    ],
+    "tagline": "Together. We Thrive.",
+    "script": "Together. We Thrive."
+  },
+  "seeker.home": {
+    "checkIn": {
+      "title": "Quick Check-In",
+      "question": "How are you feeling today?",
+      "note": "This quick check helps us guide you to the right support.",
+      "button": "Get Guidance",
+      "moods": [
+        { "key": "GREAT", "label": "Great", "icon": "smile" },
+        { "key": "OKAY", "label": "Okay", "icon": "meh" },
+        { "key": "STRUGGLING", "label": "Struggling", "icon": "frown" },
+        { "key": "OVERWHELMED", "label": "Overwhelmed", "icon": "annoyed" }
+      ],
+      "pickFirst": "Choose how you feel first.",
+      "guidance": {
+        "GREAT": { "message": "Great to hear. Keep it going with our wellbeing tips.", "label": "Explore Wellbeing & Growth", "href": "/explore/wellbeing-growth", "openUrgent": false },
+        "OKAY": { "message": "Thanks for checking in. These topics may help you stay balanced.", "label": "Explore Topics", "href": "/explore", "openUrgent": false },
+        "STRUGGLING": { "message": "You don't have to manage this alone. A counsellor can talk with you.", "label": "Book a Session", "href": "/services/book", "openUrgent": false },
+        "OVERWHELMED": { "message": "Please reach out now. Immediate help is available.", "label": "Get Help Now", "href": "/services/book?kind=URGENT_CALLBACK", "openUrgent": true }
+      }
+    },
+    "hero": {
+      "line1": [{ "text": "You’re " }, { "text": "Not Alone", "accent": "pink" }],
+      "line2": [{ "text": "Talk. Learn. " }, { "text": "Grow.", "accent": "cyan", "swoosh": true }],
+      "text": [
+        { "text": "A safe space for every student — " },
+        { "text": "get support, resources,", "accent": "light" },
+        { "text": "\nmental wellness and " },
+        { "text": "real change at your own pace.", "accent": "light" }
+      ],
+      "primaryLabel": "Explore Resources",
+      "primaryHref": "/explore",
+      "storyLabel": "Watch Our Story",
+      "storyVideoUrl": "",
+      "image": "/images/landing/04-group-photo.png",
+      "imageAlt": "Kisii University students and staff",
+      "imagePosition": "50% 30%",
+      "script": "Your Mental Health\nMatters"
+    },
+    "cards": [
+      { "title": "Explore", "text": "Discover valuable insights\non academic wellbeing and more.", "linkLabel": "Browse Topics", "href": "/explore", "icon": "search", "theme": "sky" },
+      { "title": "Services", "text": "Access counselling and\nsupport options.", "linkLabel": "Get Support", "href": "/services", "icon": "hand-heart", "theme": "mint" },
+      { "title": "About", "text": "Learn about our mission\nand expert team.", "linkLabel": "Know More", "href": "/about-us", "icon": "users", "theme": "peach" },
+      { "title": "Be Well", "text": "Together for a healthier,\nhappier you.", "linkLabel": "Stay Strong", "href": "/explore/wellbeing-growth", "icon": "shield-check", "theme": "lavender" }
+    ]
+  },
+  "seeker.explore": {
+    "hero": {
+      "title": [{ "text": "Explore " }, { "text": "Topics &", "accent": "cyan" }, { "text": "\nConcerns" }],
+      "subtitle": "Learn more about the issues that matter.",
+      "searchPlaceholder": "Search topics...",
+      "searchLabel": "Search"
+    },
+    "categories": [
+      { "slug": "concern-index", "title": "The Concern Index", "description": "Common student concerns, explained simply.", "icon": "search", "theme": "sky" },
+      { "slug": "wellbeing-growth", "title": "Wellbeing & Growth", "description": "Habits and skills for a healthier mind.", "icon": "sprout", "theme": "mint" },
+      { "slug": "relationships", "title": "Relationships", "description": "Family, friends, partners and classmates.", "icon": "users", "theme": "peach" },
+      { "slug": "psychological-insights", "title": "Psychological Insights", "description": "How the mind works, in plain language.", "icon": "brain", "theme": "lavender" },
+      { "slug": "trending", "title": "Trending Topics", "description": "What students are reading this week.", "icon": "trending-up", "theme": "pink" }
+    ],
+    "popularTitle": "Popular Topics",
+    "viewAll": "View All",
+    "readMore": "Read More",
+    "allTopicsTitle": "All Topics",
+    "noResults": "No topics match your search.",
+    "resultsFor": "Results for",
+    "categoryEmpty": "Topics for this section will appear here soon."
+  },
+  "seeker.topics": [
+    {
+      "slug": "anxiety-stress",
+      "categories": ["concern-index", "psychological-insights", "trending"],
+      "popular": true,
+      "title": "Anxiety & Stress",
+      "titleAccent": "Stress",
+      "summary": "Understand and manage\nanxiety.",
+      "tagline": "Understand. Manage. Overcome.",
+      "icon": "person-standing",
+      "theme": "pink",
+      "image": "/images/landing/01-campus-building.png",
+      "imageAlt": "Kisii University campus",
+      "whatTitle": "What is Anxiety?",
+      "whatText": "Anxiety is a natural response, but when it\nbecomes overwhelming, it can affect your\nstudies, relationships and wellbeing.",
+      "tipsTitle": "Tips to Manage It:",
+      "tips": ["Practice mindfulness", "Stay connected", "Seek help when needed"]
+    },
+    {
+      "slug": "self-esteem",
+      "categories": ["wellbeing-growth", "trending"],
+      "popular": true,
+      "title": "Self-Esteem",
+      "titleAccent": "Esteem",
+      "summary": "Build confidence and\nself-worth.",
+      "tagline": "Believe. Value. Grow.",
+      "icon": "hand-heart",
+      "theme": "mint",
+      "image": "/images/landing/02-auditorium.png",
+      "imageAlt": "Students at Kisii University",
+      "whatTitle": "What is Self-Esteem?",
+      "whatText": "Self-esteem is how you see and value\nyourself. It shapes your choices, your\nfriendships and how you handle setbacks.",
+      "tipsTitle": "Tips to Build It:",
+      "tips": ["Notice your strengths", "Set small, reachable goals", "Talk kindly to yourself"]
+    },
+    {
+      "slug": "mental-health-tips",
+      "categories": ["wellbeing-growth", "psychological-insights"],
+      "popular": true,
+      "title": "Mental Health Tips",
+      "titleAccent": "Tips",
+      "summary": "Simple tips for a\nhealthier mind.",
+      "tagline": "Small Steps. Big Change.",
+      "icon": "heart-plus",
+      "theme": "mint",
+      "image": "/images/landing/03-workshop.png",
+      "imageAlt": "Students at a Kisii University workshop",
+      "whatTitle": "Why Small Habits Matter",
+      "whatText": "Sleep, food, movement and people around\nyou all affect how you feel. Small daily\nhabits add up to real change.",
+      "tipsTitle": "Try This Week:",
+      "tips": ["Sleep 7 to 9 hours", "Take a short walk daily", "Check in with a friend"]
+    },
+    {
+      "slug": "healthy-relationships",
+      "categories": ["relationships"],
+      "popular": false,
+      "title": "Healthy Relationships",
+      "titleAccent": "Relationships",
+      "summary": "Respect, trust and\nclear boundaries.",
+      "tagline": "Respect. Trust. Communicate.",
+      "icon": "users",
+      "theme": "peach",
+      "image": "/images/landing/04-group-photo.png",
+      "imageAlt": "Kisii University students",
+      "whatTitle": "What Makes a Relationship Healthy?",
+      "whatText": "Healthy relationships are built on respect,\nhonesty and the freedom to say no.\nYou deserve to feel safe and valued.",
+      "tipsTitle": "Signs to Look For:",
+      "tips": ["You can speak openly", "Your boundaries are respected", "You feel safe, not afraid"]
+    }
+  ],
+  "seeker.topicPage": {
+    "supportTitle": "Need Support?",
+    "supportText": "Talk to someone today.",
+    "supportButton": "Get Help Now",
+    "supportHref": "/services/book",
+    "back": "Back to Explore",
+    "backHref": "/explore"
+  },
+  "seeker.services": {
+    "hero": {
+      "title": [{ "text": "Our " }, { "text": "Services", "accent": "cyan" }],
+      "subtitle": "Professional support. Always here for you.",
+      "buttonLabel": "Get Help Now",
+      "buttonHref": "/services/book",
+      "image": "/images/landing/03-workshop.png",
+      "imageAlt": "Students at a Kisii University session",
+      "imagePosition": "70% 50%"
+    },
+    "cards": [
+      { "title": "Counselling &\nSupport", "text": "Talk to trained professionals\nin a safe and confidential space.", "linkLabel": "Get Support", "href": "/services/counselling", "icon": "hand-heart" },
+      { "title": "Available Support\nOptions", "text": "Explore all ways we can\nsupport you.", "linkLabel": "View Options", "href": "/services/options", "icon": "monitor" }
+    ],
+    "featuresTitle": "Support Features",
+    "features": ["Confidential & Safe", "Professional Guidance", "24/7 Support Resources", "Student-Focused"]
+  },
+  "seeker.counselling": {
+    "hero": {
+      "title": [{ "text": "Counselling & " }, { "text": "Support", "accent": "cyan" }],
+      "subtitle": "Talk. Heal. Move Forward.",
+      "buttonLabel": "Book a Session",
+      "buttonHref": "/services/book",
+      "image": "/images/landing/03-workshop.png",
+      "imageAlt": "A session at Kisii University",
+      "imagePosition": "75% 45%"
+    },
+    "offerTitle": "What We Offer",
+    "offer": ["One-on-one counselling", "Group support sessions", "Mental health resources"],
+    "helpTitle": "Need Immediate Help?",
+    "helpText": "Reach out now. You’re not alone.",
+    "helpButton": "Get Help Now"
+  },
+  "seeker.options": {
+    "hero": {
+      "title": [{ "text": "Support " }, { "text": "Options", "accent": "cyan" }],
+      "subtitle": "Every way we can support you.",
+      "buttonLabel": "Book a Session",
+      "buttonHref": "/services/book",
+      "image": "/images/landing/02-auditorium.png",
+      "imageAlt": "Students at Kisii University",
+      "imagePosition": "50% 40%"
+    },
+    "options": [
+      { "title": "One-on-One Counselling", "text": "Private sessions with a counsellor,\nby chat, call or in person.", "linkLabel": "Book a Session", "href": "/services/book?kind=COUNSELLING", "icon": "hand-heart" },
+      { "title": "Group Support Sessions", "text": "Meet other students facing\nsimilar challenges.", "linkLabel": "Join a Group", "href": "/services/book?kind=GROUP", "icon": "users" },
+      { "title": "Self-Help Resources", "text": "Read practical guides at\nyour own pace.", "linkLabel": "Explore Topics", "href": "/explore", "icon": "book-open" },
+      { "title": "Urgent Support", "text": "Emergency contacts and\nimmediate help.", "linkLabel": "Get Help Now", "href": "#urgent", "icon": "lifebuoy" }
+    ]
+  },
+  "seeker.book": {
+    "title": "Book a Session",
+    "subtitle": "Tell us what you need. A counsellor will respond as soon as possible.",
+    "kindLabel": "What do you need?",
+    "kinds": { "COUNSELLING": "One-on-one counselling", "GROUP": "Group support session", "URGENT_CALLBACK": "Urgent call-back" },
+    "modeLabel": "How would you like to meet?",
+    "modes": { "CHAT": "Chat", "CALL": "Call", "IN_PERSON": "In person" },
+    "timeLabel": "When suits you?",
+    "timePlaceholder": "For example: weekday afternoons",
+    "messageLabel": "Anything you want the counsellor to know? (optional)",
+    "messagePlaceholder": "Write as much or as little as you like.",
+    "privacyNote": "Your message is encrypted and seen only by the counselling team.",
+    "submit": "Send Request",
+    "sent": "Request sent. We will notify you here when a counsellor responds.",
+    "viewRequests": "View My Requests",
+    "urgentNote": "If you are in danger right now, call 999 or 112.",
+    "errors": { "kind": "Choose what you need.", "mode": "Choose how you would like to meet.", "time": "Tell us when suits you.", "message": "Message is too long (max 2000 characters).", "rate": "You have sent several requests in the last hour. Please wait or use Get Help." }
+  },
+  "seeker.requests": {
+    "title": "My Requests",
+    "subtitle": "Your support requests and their status.",
+    "empty": "You have not sent any requests yet.",
+    "newRequest": "Book a Session",
+    "status": { "OPEN": "Received", "ASSIGNED": "Counsellor assigned", "SCHEDULED": "Session scheduled", "CLOSED": "Closed", "CANCELLED": "Cancelled" },
+    "sentOn": "Sent"
+  },
+  "seeker.notifications": {
+    "requestReceivedTitle": "Request received",
+    "requestReceivedBody": "We received your request. A counsellor will respond soon."
+  },
+  "seeker.about": {
+    "hero": {
+      "title": [{ "text": "About " }, { "text": "Digital Wellbeing", "accent": "cyan" }],
+      "subtitle": "Our mission is simple — to support,\nempower and uplift every student.",
+      "buttonLabel": "Our Mission",
+      "buttonHref": "#mission",
+      "image": "/images/landing/01-campus-building.png",
+      "imageAlt": "Kisii University main campus",
+      "imagePosition": "60% 45%"
+    },
+    "sections": [
+      { "id": "mission", "title": "Our Mission", "text": "To create a supportive, inclusive\nand informed community where\nstudents can thrive mentally,\nemotionally and academically.", "image": "/images/landing/01-campus-building.png", "imageAlt": "Kisii University campus", "buttonLabel": "", "buttonHref": "" },
+      { "id": "panel", "title": "Our Expert Advisory Panel", "text": "Guidance from professionals in\nmental health, education and\nstudent wellness.", "image": "/images/landing/03-workshop.png", "imageAlt": "A Kisii University session", "buttonLabel": "Meet the Team", "buttonHref": "/about-us/experts" }
+    ]
+  },
+  "seeker.experts": {
+    "hero": {
+      "title": [{ "text": "Our Expert " }, { "text": "Advisory Panel", "accent": "cyan" }],
+      "subtitle": "Guidance you can trust.",
+      "buttonLabel": "Meet Our Experts",
+      "buttonHref": "#team",
+      "image": "/images/landing/04-group-photo.png",
+      "imageAlt": "Kisii University staff and students",
+      "imagePosition": "50% 30%"
+    },
+    "whoTitle": "Who We Are",
+    "whoText": "A dedicated team of mental health\nprofessionals, educators and advocates\ncommitted to student wellbeing.",
+    "whoImage": "/images/landing/03-workshop.png",
+    "whoImageAlt": "A Kisii University session",
+    "teamTitle": "Meet the Panel",
+    "members": [
+      { "id": "sample-1", "name": "Sample Expert (edit or delete in admin)", "role": "Counselling Psychologist", "bio": "Replace this sample with a real panel member's name, role, short bio and photo.", "photo": "" }
+    ]
+  }
+}
