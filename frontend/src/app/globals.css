@@ -106,8 +106,8 @@ html { scroll-behavior: smooth; }
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: #ffffff; color: var(--ink-900); font-family: "Plus Jakarta Sans", sans-serif; }
-.landing h1, .landing h2, .landing h3, .landing p, .landing ul, .landing ol { margin: 0; padding: 0; }
-.landing ul, .landing ol { list-style: none; }
+:where(.landing) :where(h1, h2, h3, h4, p, ul, ol) { margin: 0; padding: 0; }
+:where(.landing) :where(ul, ol) { list-style: none; }
 :where(.landing a) { color: inherit; text-decoration: none; cursor: pointer; }
 .lp-canvas { position: relative; max-width: 1541px; margin: 0 auto; }
 

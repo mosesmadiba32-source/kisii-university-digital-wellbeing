@@ -1,0 +1,115 @@
+{
+  "settings": {
+    "enabled": true,
+    "title": "Need help right now?",
+    "subtitle": "If you or someone else is in immediate danger,\nseek emergency assistance now.",
+    "dangerLabel": "In immediate danger?",
+    "emergencyButtons": [
+      {
+        "label": "Call 999",
+        "phone": "999"
+      },
+      {
+        "label": "Call 112",
+        "phone": "112"
+      }
+    ],
+    "sectionTitle": "Available Support",
+    "whatNowTitle": "What can I do right now?",
+    "whatNowSteps": [
+      "Move somewhere safe.",
+      "Contact someone you trust.",
+      "Reach out to an appropriate\nemergency support service."
+    ],
+    "nonUrgentTitle": "Need non-urgent support?",
+    "nonUrgentSubtitle": "Explore counselling appointments.",
+    "nonUrgentButtonLabel": "View Appointments",
+    "nonUrgentHref": "/sign-in?next=/appointments"
+  },
+  "contacts": [
+    {
+      "id": "counselling-office",
+      "title": "Kisii University\nCounselling Office",
+      "description": "Professional support\nfrom our university.",
+      "actionType": "CALL",
+      "phone": "",
+      "buttonLabel": "Contact",
+      "href": "",
+      "iconKey": "university",
+      "iconStyle": "blue",
+      "sortOrder": 1,
+      "isVisible": true,
+      "lastVerifiedAt": null
+    },
+    {
+      "id": "kenya-red-cross",
+      "title": "Kenya Red Cross\n— 1199",
+      "description": "Emergency assistance\nnationwide.",
+      "actionType": "CALL",
+      "phone": "1199",
+      "buttonLabel": "Call 1199",
+      "href": "",
+      "iconKey": "medical-cross",
+      "iconStyle": "white-red",
+      "sortOrder": 2,
+      "isVisible": true,
+      "lastVerifiedAt": null
+    },
+    {
+      "id": "befrienders-kenya",
+      "title": "Befrienders Kenya",
+      "description": "Emotional support\nand counselling.",
+      "actionType": "CALL",
+      "phone": "+254722178177",
+      "buttonLabel": "Call +254 722 178 177",
+      "href": "",
+      "iconKey": "heart-handshake",
+      "iconStyle": "indigo",
+      "sortOrder": 3,
+      "isVisible": true,
+      "lastVerifiedAt": null
+    },
+    {
+      "id": "childline-kenya",
+      "title": "Childline Kenya",
+      "description": "Support for children\nand young people.",
+      "actionType": "CALL",
+      "phone": "116",
+      "buttonLabel": "Call 116",
+      "href": "",
+      "iconKey": "children",
+      "iconStyle": "green",
+      "sortOrder": 4,
+      "isVisible": true,
+      "lastVerifiedAt": null
+    },
+    {
+      "id": "gbv-helpline",
+      "title": "Gender-Based Violence\nHelpline",
+      "description": "Support for survivors.",
+      "actionType": "CALL",
+      "phone": "1195",
+      "buttonLabel": "Call 1195",
+      "href": "",
+      "iconKey": "gender",
+      "iconStyle": "purple",
+      "sortOrder": 5,
+      "isVisible": true,
+      "lastVerifiedAt": null
+    },
+    {
+      "id": "nacada",
+      "title": "NACADA",
+      "description": "Drug and substance\nabuse support.",
+      "actionType": "CALL",
+      "phone": "1192",
+      "buttonLabel": "Call 1192",
+      "href": "",
+      "iconKey": "hands-leaf",
+      "iconStyle": "white-green",
+      "sortOrder": 6,
+      "isVisible": true,
+      "lastVerifiedAt": null
+    }
+  ]
+}

@@ -1,12 +1,12 @@
-import Link from "next/link";
 import { LifeBuoy } from "lucide-react";
 import { NEED_HELP } from "@/content/landing";
+import UrgentLink from "@/components/urgent/UrgentLink";
 
 export default function NeedHelpButton() {
   return (
-    <Link href={NEED_HELP.href} className="lp-needhelp">
+    <UrgentLink className="lp-needhelp" hiddenWhenOpen>
       <LifeBuoy size={28} aria-hidden="true" />
       {NEED_HELP.label}
-    </Link>
+    </UrgentLink>
   );
 }

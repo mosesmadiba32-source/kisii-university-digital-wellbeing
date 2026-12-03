@@ -4,18 +4,23 @@ import ServiceCards from "@/components/landing/ServiceCards";
 import GettingStarted from "@/components/landing/GettingStarted";
 import SiteFooter from "@/components/landing/SiteFooter";
 import NeedHelpButton from "@/components/landing/NeedHelpButton";
+import UrgentSupportProvider from "@/components/urgent/UrgentSupportProvider";
+import { getUrgentSupport } from "@/lib/urgent-support";
 
-export default function Home() {
+export default async function Home() {
+  const urgentSupport = await getUrgentSupport();
   return (
-    <div className="landing">
-      <SiteHeader />
-      <main>
-        <Hero />
-        <ServiceCards />
-        <GettingStarted />
-      </main>
-      <SiteFooter />
-      <NeedHelpButton />
-    </div>
+    <UrgentSupportProvider data={urgentSupport}>
+      <div className="landing">
+        <SiteHeader />
+        <main>
+          <Hero />
+          <ServiceCards />
+          <GettingStarted />
+        </main>
+        <SiteFooter />
+        <NeedHelpButton />
+      </div>
+    </UrgentSupportProvider>
   );
 }
