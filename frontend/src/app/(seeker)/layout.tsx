@@ -7,7 +7,7 @@ import { Headphones } from "lucide-react";
 import SeekerNav from "@/components/seeker/SeekerNav";
 import UrgentSupportProvider from "@/components/urgent/UrgentSupportProvider";
 import UrgentLink from "@/components/urgent/UrgentLink";
-import { getUrgentSupport } from "@/lib/urgent-support";
+import { getUrgentSupport } from "@/lib/server/urgent";
 import { getContent } from "@/lib/server/content";
 import { requireUser } from "@/lib/server/session";
 import { latestNotifications } from "./actions";

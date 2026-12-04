@@ -1,4 +1,4 @@
-// src/proxy.ts — fast first check for student pages: no session cookie means go to sign-in.
+// src/proxy.ts — fast first check for student, helper and admin pages: no session cookie means go to sign-in.
 // (The full check against the database still happens in the page layout.)
 import { NextResponse, type NextRequest } from "next/server";
 
@@ -9,5 +9,5 @@ export function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/home", "/explore/:path*", "/services/:path*", "/about-us/:path*", "/my-requests"],
+  matcher: ["/home", "/explore/:path*", "/services/:path*", "/about-us/:path*", "/my-requests/:path*", "/admin/:path*", "/helper/:path*"],
 };

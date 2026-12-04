@@ -7,13 +7,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { Check, FileText, ShieldCheck } from "lucide-react";
-import content from "@/content/site-modals.json";
+import { useSiteText } from "@/components/site/SiteText";
 import { Brand, Wave } from "./parts";
 
-const c = content.terms;
 export const TERMS_STORAGE_KEY = "kdw-terms-accepted";
 
 export default function TermsModal({ mode, closeButton, onDone }: { mode: "overlay" | "page"; closeButton: ReactNode; onDone?: () => void }) {
+  const c = useSiteText().modals.terms;
   const [agreed, setAgreed] = useState(false);
   const router = useRouter();
 

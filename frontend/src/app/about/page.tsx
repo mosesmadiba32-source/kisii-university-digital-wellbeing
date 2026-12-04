@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import ModalPage from "@/components/modals/ModalPage";
-import content from "@/content/site-modals.json";
+import { getPublicContent } from "@/lib/server/content";
 
-export const metadata: Metadata = { title: `${content.about.title} | Kisii University Digital Wellbeing` };
+export async function generateMetadata(): Promise<Metadata> {
+  const c = await getPublicContent("site.modals");
+  return { title: `${c.about.title} | Kisii University Digital Wellbeing` };
+}
 
 export default function Page() {
   return <ModalPage which="about" />;

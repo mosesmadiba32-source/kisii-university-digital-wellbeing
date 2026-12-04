@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { ArrowRight, Play } from "lucide-react";
-import { HERO, LINKS } from "@/content/landing";
+import { getPublicContent } from "@/lib/server/content";
 import ModalLink from "@/components/modals/ModalLink";
 import HeroPhotoPanels from "./HeroPhotoPanels";
 import { HeroWave } from "./Decor";
 
-export default function Hero() {
+export default async function Hero() {
+  const { hero: HERO } = await getPublicContent("site.landing");
   return (
     <section className="lp-hero" aria-labelledby="lp-hero-title">
       <div className="lp-canvas lp-hero-inner">
@@ -20,7 +21,7 @@ export default function Hero() {
               {HERO.primary}
               <ArrowRight size={22} aria-hidden="true" />
             </ModalLink>
-            <Link href={LINKS.learnMore} className="lp-btn-outline">
+            <Link href={HERO.secondaryHref} className="lp-btn-outline">
               {HERO.secondary}
               <Play size={16} fill="currentColor" aria-hidden="true" />
             </Link>

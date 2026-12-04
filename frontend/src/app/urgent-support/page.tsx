@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SiteHeader from "@/components/landing/SiteHeader";
 import SiteFooter from "@/components/landing/SiteFooter";
 import UrgentSupportPanel from "@/components/urgent/UrgentSupportPanel";
-import { getUrgentSupport } from "@/lib/urgent-support";
+import { getUrgentSupport } from "@/lib/server/urgent";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { settings } = await getUrgentSupport();

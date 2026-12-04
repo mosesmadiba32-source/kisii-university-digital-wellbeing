@@ -1,0 +1,399 @@
+{
+ "site.landing": {
+  "header": {
+   "universityLine1": "KISII",
+   "universityLine2": "UNIVERSITY",
+   "productWord1": "Digital",
+   "productWord2": "Wellbeing",
+   "signIn": "Sign In",
+   "getStarted": "Get started",
+   "crestAlt": "Kisii University crest"
+  },
+  "hero": {
+   "line1": "Your Wellbeing,",
+   "line2": "Our Priority",
+   "text": "A supportive space to check in, seek help,\nand thrive at Kisii University.",
+   "primary": "Get Started",
+   "secondary": "Learn More",
+   "secondaryHref": "#getting-started"
+  },
+  "cards": [
+   {
+    "title": "Wellbeing Check-in",
+    "text": "Take a moment to reflect\non how you are feeling.",
+    "href": "/home",
+    "icon": "HeartPulse"
+   },
+   {
+    "title": "Counselling Appointments",
+    "text": "Book a session with a qualified\ncounsellor.",
+    "href": "/services/book",
+    "icon": "CalendarDays"
+   },
+   {
+    "title": "Self-help Resources",
+    "text": "Explore practical tools for\nstress, anxiety and more.",
+    "href": "/explore",
+    "icon": "BookOpen"
+   },
+   {
+    "title": "Urgent Support",
+    "text": "Find emergency contacts\nand immediate help.",
+    "href": "/urgent-support",
+    "icon": "LifeBuoy"
+   }
+  ],
+  "steps": {
+   "eyebrow": "GETTING STARTED",
+   "heading": "Getting support is simple",
+   "text": "Follow these easy steps to access the support you need.",
+   "items": [
+    {
+     "title": "Create an Account",
+     "text": "Sign up with your university email.",
+     "icon": "UserRoundPlus"
+    },
+    {
+     "title": "Explore Support Options",
+     "text": "Check in, browse resources or\nbook a session.",
+     "icon": "Laptop"
+    },
+    {
+     "title": "Connect with Help",
+     "text": "Get the right support, when\nyou need it.",
+     "icon": "HeartHandshake"
+    }
+   ]
+  },
+  "footer": {
+   "terms": "Terms and Conditions",
+   "privacy": "Privacy Policy",
+   "copyright": "© 2026 Kisii University | Digital Wellbeing. All rights reserved."
+  },
+  "needHelp": {
+   "label": "Need help now"
+  },
+  "photos": [
+   {
+    "src": "/images/landing/01-campus-building.png",
+    "alt": "Kisii University main campus buildings and grounds on a sunny day",
+    "position": "50% 50%",
+    "inset": "0"
+   },
+   {
+    "src": "/images/landing/02-auditorium.png",
+    "alt": "Students and staff seated in a Kisii University auditorium",
+    "position": "50% 40%",
+    "inset": "0 -1% 0 0"
+   },
+   {
+    "src": "/images/landing/03-workshop.png",
+    "alt": "Participants at a Kisii University workshop listening to a presenter",
+    "position": "50% 45%",
+    "inset": "0"
+   },
+   {
+    "src": "/images/landing/04-group-photo.png",
+    "alt": "Group photo of participants at a Kisii University event",
+    "position": "50% 35%",
+    "inset": "0"
+   }
+  ],
+  "motion": {
+   "firstFadeMs": 800,
+   "loop": true,
+   "holdMs": 7000,
+   "fadeMs": 1200
+  }
+ },
+ "site.modals": {
+  "brand": {
+   "universityLine1": "KISII",
+   "universityLine2": "UNIVERSITY",
+   "productWord1": "Digital",
+   "productWord2": "Wellbeing",
+   "crestAlt": "Kisii University crest"
+  },
+  "signin": {
+   "title": "Sign In to Your Account",
+   "subtitle": "Access your wellbeing tools and resources",
+   "emailPlaceholder": "University Email Address",
+   "passwordPlaceholder": "Password",
+   "rememberMe": "Remember me",
+   "forgotPassword": "Forgot password?",
+   "forgotPasswordUrl": "",
+   "submit": "Sign In",
+   "or": "or",
+   "google": "Continue with Google",
+   "kisii": "Continue with Kisii University",
+   "noAccount": "Don't have an account?",
+   "getStarted": "Get Started"
+  },
+  "started": {
+   "title": "Getting Started",
+   "subtitle": "Your journey to better mental wellbeing begins here.",
+   "steps": [
+    {
+     "title": "Sign Up",
+     "text": "Use your\nuniversity email.",
+     "icon": "mail"
+    },
+    {
+     "title": "Explore",
+     "text": "Check in, browse\nresources or book\na session.",
+     "icon": "laptop"
+    },
+    {
+     "title": "Get Support",
+     "text": "Receive the right\nsupport, when\nyou need it.",
+     "icon": "heart"
+    }
+   ],
+   "safeTitle": "Safe • Confidential • Supportive",
+   "safeText": "Your wellbeing matters. We are here to support you.",
+   "button": "Get Started Now",
+   "learnMore": "Learn more about our wellbeing services"
+  },
+  "terms": {
+   "version": "2026-12-03",
+   "title": "Terms and Conditions",
+   "subtitle": "Please read these terms carefully before using the Kisii University Digital Wellbeing platform.",
+   "sections": [
+    {
+     "title": "Acceptance of Terms",
+     "text": "By accessing and using this platform, you agree to be bound by these Terms and Conditions.",
+     "intro": "",
+     "bullets": []
+    },
+    {
+     "title": "Purpose and Scope of the Platform",
+     "text": "This platform is provided to support the mental wellbeing of Kisii University students and staff.\nIt must be used responsibly and for its intended purpose.",
+     "intro": "",
+     "bullets": []
+    },
+    {
+     "title": "User Responsibilities",
+     "text": "",
+     "intro": "You agree to:",
+     "bullets": [
+      "Use the platform respectfully and responsibly.",
+      "Not share harmful, abusive, or misleading content.",
+      "Protect your personal information."
+     ]
+    },
+    {
+     "title": "Acceptable Use",
+     "text": "The platform may not be used for any illegal, harmful, or unauthorised activities. Any misuse may result\nin restricted access or further disciplinary action.",
+     "intro": "",
+     "bullets": []
+    }
+   ],
+   "agree": "I have read and agree to these terms",
+   "close": "Close",
+   "accept": "Accept & Continue"
+  },
+  "about": {
+   "title": "About This Platform",
+   "tagline": "Supporting Your Wellbeing, Empowering Your Future",
+   "intro": "The Kisii University Digital Wellbeing platform is a safe, supportive and\nconfidential space designed to help our students thrive — academically,\nemotionally and socially.",
+   "imageAlt": "Kisii University main campus",
+   "cards": [
+    {
+     "title": "Our Mission",
+     "text": "To promote a healthy,\nsupportive and resilient\nuniversity community.",
+     "icon": "shield-check",
+     "theme": "mint"
+    },
+    {
+     "title": "Our Vision",
+     "text": "A mentally healthy,\nempowered and thriving\nKisii University community.",
+     "icon": "eye",
+     "theme": "sky"
+    },
+    {
+     "title": "What We Offer",
+     "text": "Wellbeing check-ins,\ncounselling support and\nself-help resources.",
+     "icon": "star",
+     "theme": "lavender"
+    },
+    {
+     "title": "For Our Students",
+     "text": "Because your wellbeing\nmatters — always.",
+     "icon": "users",
+     "theme": "peach"
+    }
+   ],
+   "commitmentTitle": "Our Commitment",
+   "commitmentText": "We are committed to providing a secure, inclusive and accessible platform that supports\nyour mental health and personal growth at Kisii University.",
+   "script": "Together for a\nHealthier, Happier You",
+   "footerLeft": "© 2026 Kisii University | ",
+   "footerBold": "Digital Wellbeing.",
+   "footerAfterBold": " All rights reserved.",
+   "footerRight": "Creativity and Innovation to the Next Level"
+  },
+  "privacy": {
+   "title": "Privacy Policy",
+   "tagline": "Your Privacy, Our Priority",
+   "intro": "At Kisii University Digital Wellbeing, we are committed to protecting\nyour privacy and ensuring your personal information is handled responsibly.",
+   "imageAlt": "Kisii University main campus",
+   "sections": [
+    {
+     "title": "Our Commitment",
+     "icon": "handshake",
+     "text": "Kisii University is dedicated to safeguarding your privacy. We do not store your university email\nin this platform. Instead, we use secure, trusted authentication services (Google or Kisii University)\nto verify your identity and grant you access.",
+     "intro": "",
+     "bullets": []
+    },
+    {
+     "title": "What We Do",
+     "icon": "shield-check",
+     "text": "We provide wellbeing support, resources and guidance. Students are stored only as a private code made\nfrom their sign-in, never by name or email. If you choose \"Stay Updated\", we store only the email you type,\nto send updates; you can unsubscribe at any time. Messages to counsellors are encrypted.",
+     "intro": "",
+     "bullets": []
+    },
+    {
+     "title": "How Your Information is Used",
+     "icon": "gear",
+     "text": "",
+     "intro": "Your information is used solely to:",
+     "bullets": [
+      "Verify your identity and provide secure access",
+      "Deliver personalised wellbeing services",
+      "Improve the platform experience"
+     ]
+    },
+    {
+     "title": "Our Privacy Promise",
+     "icon": "shield-lock",
+     "text": "We implement strong security measures and follow best practices to keep your data safe. You\nremain in control of your information, and you can learn more about our practices below.",
+     "intro": "",
+     "bullets": []
+    }
+   ],
+   "readFull": "Read Full Privacy Policy",
+   "understand": "I Understand",
+   "band": "Your Wellbeing. Our Care."
+  }
+ },
+ "urgent.support": {
+  "settings": {
+   "enabled": true,
+   "title": "Need help right now?",
+   "subtitle": "If you or someone else is in immediate danger,\nseek emergency assistance now.",
+   "dangerLabel": "In immediate danger?",
+   "emergencyButtons": [
+    {
+     "label": "Call 999",
+     "phone": "999"
+    },
+    {
+     "label": "Call 112",
+     "phone": "112"
+    }
+   ],
+   "sectionTitle": "Available Support",
+   "whatNowTitle": "What can I do right now?",
+   "whatNowSteps": [
+    "Move somewhere safe.",
+    "Contact someone you trust.",
+    "Reach out to an appropriate\nemergency support service."
+   ],
+   "nonUrgentTitle": "Need non-urgent support?",
+   "nonUrgentSubtitle": "Explore counselling appointments.",
+   "nonUrgentButtonLabel": "View Appointments",
+   "nonUrgentHref": "/services/book"
+  },
+  "contacts": [
+   {
+    "id": "counselling-office",
+    "title": "Kisii University\nCounselling Office",
+    "description": "Professional support\nfrom our university.",
+    "actionType": "CALL",
+    "phone": "",
+    "buttonLabel": "Contact",
+    "href": "",
+    "iconKey": "university",
+    "iconStyle": "blue",
+    "sortOrder": 1,
+    "isVisible": true,
+    "lastVerifiedAt": null,
+    "hours": "Mon–Fri 8am–5pm"
+   },
+   {
+    "id": "kenya-red-cross",
+    "title": "Kenya Red Cross\n— 1199",
+    "description": "Emergency assistance\nnationwide.",
+    "actionType": "CALL",
+    "phone": "1199",
+    "buttonLabel": "Call 1199",
+    "href": "",
+    "iconKey": "medical-cross",
+    "iconStyle": "white-red",
+    "sortOrder": 2,
+    "isVisible": true,
+    "lastVerifiedAt": null,
+    "hours": "24/7"
+   },
+   {
+    "id": "befrienders-kenya",
+    "title": "Befrienders Kenya",
+    "description": "Emotional support\nand counselling.",
+    "actionType": "CALL",
+    "phone": "+254722178177",
+    "buttonLabel": "Call +254 722 178 177",
+    "href": "",
+    "iconKey": "heart-handshake",
+    "iconStyle": "indigo",
+    "sortOrder": 3,
+    "isVisible": true,
+    "lastVerifiedAt": null,
+    "hours": "24/7"
+   },
+   {
+    "id": "childline-kenya",
+    "title": "Childline Kenya",
+    "description": "Support for children\nand young people.",
+    "actionType": "CALL",
+    "phone": "116",
+    "buttonLabel": "Call 116",
+    "href": "",
+    "iconKey": "children",
+    "iconStyle": "green",
+    "sortOrder": 4,
+    "isVisible": true,
+    "lastVerifiedAt": null,
+    "hours": "24/7"
+   },
+   {
+    "id": "gbv-helpline",
+    "title": "Gender-Based Violence\nHelpline",
+    "description": "Support for survivors.",
+    "actionType": "CALL",
+    "phone": "1195",
+    "buttonLabel": "Call 1195",
+    "href": "",
+    "iconKey": "gender",
+    "iconStyle": "purple",
+    "sortOrder": 5,
+    "isVisible": true,
+    "lastVerifiedAt": null,
+    "hours": "24/7"
+   },
+   {
+    "id": "nacada",
+    "title": "NACADA",
+    "description": "Drug and substance\nabuse support.",
+    "actionType": "CALL",
+    "phone": "1192",
+    "buttonLabel": "Call 1192",
+    "href": "",
+    "iconKey": "hands-leaf",
+    "iconStyle": "white-green",
+    "sortOrder": 6,
+    "isVisible": true,
+    "lastVerifiedAt": null,
+    "hours": "24/7"
+   }
+  ]
+ }
+}

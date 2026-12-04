@@ -4,13 +4,13 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { Eye, HandHeart, Info, ShieldCheck, Star, UsersRound } from "lucide-react";
-import content from "@/content/site-modals.json";
+import { useSiteText } from "@/components/site/SiteText";
 import { Brand, Wave } from "./parts";
 
-const c = content.about;
 const ICONS = { "shield-check": ShieldCheck, eye: Eye, star: Star, users: UsersRound } as const;
 
 export default function AboutModal({ closeButton }: { closeButton: ReactNode }) {
+  const c = useSiteText().modals.about;
   return (
     <div className="ab">
       <div className="ab-photo">

@@ -6,7 +6,7 @@ import SiteFooter from "@/components/landing/SiteFooter";
 import NeedHelpButton from "@/components/landing/NeedHelpButton";
 import UrgentSupportProvider from "@/components/urgent/UrgentSupportProvider";
 import SiteModalsProvider from "@/components/modals/SiteModalsProvider";
-import { getUrgentSupport } from "@/lib/urgent-support";
+import { getUrgentSupport } from "@/lib/server/urgent";
 
 export default async function Home() {
   const urgentSupport = await getUrgentSupport();

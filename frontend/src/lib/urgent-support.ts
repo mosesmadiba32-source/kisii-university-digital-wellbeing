@@ -1,8 +1,6 @@
 // src/lib/urgent-support.ts
-// Single source of the "Need help now" panel content.
-// Now: reads the seed file. Backend phase: replace the body of loadRaw() with the API call
-// (GET {API_URL}/public/urgent-support). Nothing else changes.
-import seed from "@/content/urgent-support.seed.json";
+// Types and checks for the "Need help now" panel (safe to use in the browser too).
+// The data itself is loaded by getUrgentSupport() in src/lib/server/urgent.ts (content key "urgent.support").
 
 export type ContactActionType = "CALL" | "LINK";
 
@@ -42,18 +40,20 @@ export type HelpContact = {
   sortOrder: number;
   isVisible: boolean;
   lastVerifiedAt: string | null;
+  hours: string;
 };
 
 export type UrgentSupportData = { settings: UrgentSettings; contacts: HelpContact[] };
 
-const ICON_KEYS: IconKey[] = ["university", "medical-cross", "heart-handshake", "children", "gender", "hands-leaf", "phone", "shield", "lifebuoy", "message"];
-const ICON_STYLES: IconStyle[] = ["blue", "white-red", "indigo", "green", "purple", "white-green"];
+export const ICON_KEYS: IconKey[] = ["university", "medical-cross", "heart-handshake", "children", "gender", "hands-leaf", "phone", "shield", "lifebuoy", "message"];
+export const ICON_STYLES: IconStyle[] = ["blue", "white-red", "indigo", "green", "purple", "white-green"];
 
 const lineCount = (s: string) => s.split("\n").length;
 const fits = (s: unknown, max: number, maxLines = 1) =>
   typeof s === "string" && s.trim().length > 0 && s.length <= max && lineCount(s) <= maxLines;
 
 /** Keeps digits and a leading +. Returns null unless 2 to 16 digits remain. */
+
 export function telDigits(phone: string): string | null {
   const cleaned = phone.replace(/[^\d+]/g, "").replace(/(?!^)\+/g, "");
   const digits = cleaned.replace(/\+/g, "");
@@ -62,7 +62,13 @@ export function telDigits(phone: string): string | null {
 
 const validHref = (h: string) => h.startsWith("/") || h.startsWith("https://");
 
-function validContact(c: HelpContact): boolean {
+/** Why a contact is not shown to students, or null when it is shown. Used by the admin page too. */
+export function hiddenReason(c: HelpContact): string | null {
+  if (!c.isVisible) return "Switched off";
+  return validContact(c) ? null : c.actionType === "CALL" ? "Phone number missing or invalid" : "Link missing or invalid";
+}
+
+export function validContact(c: HelpContact): boolean {
   if (!c.isVisible) return false;
   if (!fits(c.title, 48, 2) || !fits(c.description, 60, 2) || !fits(c.buttonLabel, 24)) return false;
   if (!ICON_KEYS.includes(c.iconKey) || !ICON_STYLES.includes(c.iconStyle)) return false;
@@ -74,7 +80,7 @@ function validContact(c: HelpContact): boolean {
   return false;
 }
 
-function settingsErrors(s: UrgentSettings): string[] {
+export function settingsErrors(s: UrgentSettings): string[] {
   const errors: string[] = [];
   if (!fits(s.title, 40)) errors.push("title");
   if (!fits(s.subtitle, 110, 2)) errors.push("subtitle");
@@ -90,18 +96,4 @@ function settingsErrors(s: UrgentSettings): string[] {
   if (!fits(s.nonUrgentButtonLabel, 22)) errors.push("nonUrgentButtonLabel");
   if (!fits(s.nonUrgentHref, 200) || !s.nonUrgentHref.startsWith("/")) errors.push("nonUrgentHref");
   return errors;
-}
-
-async function loadRaw(): Promise<UrgentSupportData> {
-  return seed as UrgentSupportData;
-}
-
-export async function getUrgentSupport(): Promise<UrgentSupportData> {
-  const raw = await loadRaw();
-  const errors = settingsErrors(raw.settings);
-  if (errors.length > 0) {
-    throw new Error(`urgent-support settings invalid: ${errors.join(", ")}`);
-  }
-  const contacts = raw.contacts.filter(validContact).sort((a, b) => a.sortOrder - b.sortOrder);
-  return { settings: raw.settings, contacts };
 }

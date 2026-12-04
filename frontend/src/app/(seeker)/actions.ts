@@ -2,6 +2,7 @@
 "use server";
 
 import { and, desc, eq, gt, isNull, sql } from "drizzle-orm";
+import { randomBytes } from "node:crypto";
 import { redirect } from "next/navigation";
 import { io, revalidatePath } from "next/cache";
 import { db, schema } from "@/db";
@@ -9,6 +10,8 @@ import { MOODS, REQUEST_KINDS, REQUEST_MODES } from "@/db/schema";
 import { encrypt } from "@/lib/server/crypto";
 import { audit, requireUser } from "@/lib/server/session";
 import { getContent } from "@/lib/server/content";
+import { getSettings } from "@/lib/server/settings";
+import { adminIds, messagesLastHour, nextRefNo, notify, notifyText, refOf } from "@/lib/server/requests";
 
 type Mood = (typeof MOODS)[number];
 
@@ -24,12 +27,11 @@ export async function saveCheckIn(mood: string) {
 
 export type RequestState = { error?: string; field?: string };
 
-const MAX_REQUESTS_PER_HOUR = 5;
-
 /** Book a Session / Get Help Now form. Message text is encrypted before it is stored. */
 export async function createSupportRequest(_prev: RequestState, form: FormData): Promise<RequestState> {
   const user = await requireUser("/services/book");
   const c = await getContent("seeker.book");
+  if (user.blocked) return { error: c.errors.blocked };
   const kind = String(form.get("kind") ?? "");
   const mode = String(form.get("mode") ?? "");
   const preferredTime = String(form.get("preferredTime") ?? "").trim();
@@ -46,7 +48,8 @@ export async function createSupportRequest(_prev: RequestState, form: FormData):
     .from(schema.supportRequests)
     .where(and(eq(schema.supportRequests.userId, user.id), gt(schema.supportRequests.createdAt, hourAgo)))
     .get();
-  if ((recent?.n ?? 0) >= MAX_REQUESTS_PER_HOUR) return { error: c.errors.rate };
+  const { security } = await getSettings();
+  if ((recent?.n ?? 0) >= security.requestsPerHour) return { error: c.errors.rate };
 
   const created = db
     .insert(schema.supportRequests)
@@ -56,13 +59,18 @@ export async function createSupportRequest(_prev: RequestState, form: FormData):
       mode: mode as (typeof REQUEST_MODES)[number],
       preferredTime,
       messageCipher: encrypt(message),
+      refNo: nextRefNo(),
     })
-    .returning({ id: schema.supportRequests.id })
+    .returning()
     .get();
 
+  const ref = await refOf(created);
   const n = await getContent("seeker.notifications");
-  db.insert(schema.notifications).values({ userId: user.id, title: n.requestReceivedTitle, body: n.requestReceivedBody, href: "/my-requests" }).run();
-  audit(user.id, "request.create", created.id);
+  notify([user.id], n.requestReceivedTitle, n.requestReceivedBody, `/my-requests/${created.id}`);
+  const urgent = created.kind === "URGENT_CALLBACK";
+  notify(adminIds(), await notifyText(urgent ? "adminUrgent" : "adminNewRequest", { ref }),
+    await notifyText("adminNewRequestBody", { type: c.kinds[created.kind] }), `/admin/requests?ref=${created.refNo}`);
+  audit(null, "request.create", created.id, { area: "Requests", label: ref, after: c.kinds[created.kind] });
   revalidatePath("/", "layout");
   redirect("/services/book?sent=1");
 }
@@ -81,13 +89,50 @@ export type SubscribeState = { ok?: boolean; error?: string };
 /** Footer "Stay Updated". Stored only with the consent tick, never linked to the account. */
 export async function subscribe(_prev: SubscribeState, form: FormData): Promise<SubscribeState> {
   await requireUser();
+  const source = String(form.get("source") ?? "").slice(0, 40) || "Home page";
   const f = await getContent("seeker.footer");
   if (!f.updatesEnabled) return { error: "Disabled" };
   const email = String(form.get("email") ?? "").trim().toLowerCase();
   if (form.get("consent") !== "on") return { error: f.updatesConsent };
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) return { error: f.updatesPlaceholder };
-  db.insert(schema.subscribers).values({ email }).onConflictDoNothing().run();
+  db.insert(schema.subscribers)
+    .values({ email, source, token: randomBytes(16).toString("hex") })
+    .onConflictDoUpdate({ target: schema.subscribers.email, set: { status: "SUBSCRIBED", unsubscribedAt: null } })
+    .run();
   return { ok: true };
+}
+
+export type ThreadState = { error?: string };
+
+/** Student writes on their own request. The text is encrypted; the assigned helper is notified. */
+export async function sendStudentMessage(requestId: string, _prev: ThreadState, form: FormData): Promise<ThreadState> {
+  const user = await requireUser(`/my-requests/${requestId}`);
+  const t = await getContent("seeker.thread");
+  const r = db.select().from(schema.supportRequests).where(and(eq(schema.supportRequests.id, requestId), eq(schema.supportRequests.userId, user.id))).get();
+  if (!r) return { error: t.errors.state };
+  if (user.blocked) return { error: t.errors.blocked };
+  if (r.status === "CLOSED" || r.status === "CANCELLED") return { error: t.errors.state };
+  const text = String(form.get("text") ?? "").trim();
+  if (text.length < 1 || text.length > 2000) return { error: t.errors.text };
+  const { security } = await getSettings();
+  if (messagesLastHour(user.id) >= security.messagesPerHour) return { error: t.errors.rate };
+  db.insert(schema.requestMessages).values({ requestId, sender: "STUDENT", senderId: user.id, bodyCipher: encrypt(text) }).run();
+  db.update(schema.supportRequests).set({ updatedAt: new Date() }).where(eq(schema.supportRequests.id, requestId)).run();
+  if (r.helperId) notify([r.helperId], await notifyText("helperMessage", { ref: await refOf(r) }), "", `/helper/requests/${r.id}`);
+  revalidatePath(`/my-requests/${requestId}`);
+  return {};
+}
+
+/** Student cancels their own request while it is still open. */
+export async function cancelRequest(requestId: string) {
+  const user = await requireUser(`/my-requests/${requestId}`);
+  const r = db.select().from(schema.supportRequests).where(and(eq(schema.supportRequests.id, requestId), eq(schema.supportRequests.userId, user.id))).get();
+  if (!r || r.status === "CLOSED" || r.status === "CANCELLED") return;
+  db.update(schema.supportRequests).set({ status: "CANCELLED", closedAt: new Date(), updatedAt: new Date() }).where(eq(schema.supportRequests.id, r.id)).run();
+  const ref = await refOf(r);
+  if (r.helperId) notify([r.helperId], await notifyText("helperCancelled", { ref }), "", `/helper/requests/${r.id}`);
+  audit(null, "request.cancel", r.id, { area: "Requests", label: ref, before: r.status, after: "CANCELLED" });
+  revalidatePath(`/my-requests/${requestId}`);
 }
 
 export async function latestNotifications(userId: string) {

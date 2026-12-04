@@ -3,13 +3,13 @@
 
 import type { ReactNode } from "react";
 import { ArrowRight, HeartPulse, Laptop, Mail, Rocket, ShieldCheck } from "lucide-react";
-import content from "@/content/site-modals.json";
+import { useSiteText } from "@/components/site/SiteText";
 import { GoTo, Wave } from "./parts";
 
-const c = content.started;
 const ICONS = { mail: Mail, laptop: Laptop, heart: HeartPulse } as const;
 
 export default function GettingStartedModal({ mode, closeButton }: { mode: "overlay" | "page"; closeButton: ReactNode }) {
+  const c = useSiteText().modals.started;
   return (
     <div className="gs">
       <header className="gs-head">

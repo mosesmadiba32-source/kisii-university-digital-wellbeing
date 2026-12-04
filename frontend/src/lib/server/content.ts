@@ -1,15 +1,43 @@
-// src/lib/server/content.ts — reads page content from the database (table site_content).
-// The seed file is used only if a key is missing from the database, so pages never break.
+// src/lib/server/content.ts — every word, link and photo on every page comes from the database
+// (table site_content), edited on the admin Content and Urgent help pages.
+// The seed files are used only if a key is missing from the database, so pages never break.
 import "server-only";
 import { eq } from "drizzle-orm";
-import { io } from "next/cache";
+import { cacheTag, io } from "next/cache";
 import { db, schema } from "@/db";
-import seed from "@/content/seeker-seed.json";
+import seekerSeed from "@/content/seeker-seed.json";
+import staffSeed from "@/content/staff-seed.json";
+import siteSeed from "@/content/site-seed.json";
 
-export type SeedKey = keyof typeof seed;
+export const SEED = { ...seekerSeed, ...staffSeed, ...siteSeed };
+export type SeedKey = keyof typeof SEED;
+export type Content<K extends SeedKey> = (typeof SEED)[K];
 
-export async function getContent<K extends SeedKey>(key: K): Promise<(typeof seed)[K]> {
+/** Signed-in pages: read at request time. */
+export async function getContent<K extends SeedKey>(key: K): Promise<Content<K>> {
   await io(); // synchronous database read: request-time only (Cache Components)
-  const row = db.select().from(schema.siteContent).where(eq(schema.siteContent.key, key)).get();
-  return (row?.data ?? seed[key]) as (typeof seed)[K];
+  return readKey(key);
+}
+
+/** Public pages (landing, sign-in, popups, Need help now): cached, refreshed the moment an admin saves. */
+export async function getPublicContent<K extends SeedKey>(key: K): Promise<Content<K>> {
+  "use cache";
+  cacheTag(PUBLIC_TAG);
+  return readKey(key);
+}
+
+export const PUBLIC_TAG = "public-content";
+
+function readKey<K extends SeedKey>(key: K): Content<K> {
+  try {
+    const row = db.select().from(schema.siteContent).where(eq(schema.siteContent.key, key)).get();
+    return (row?.data ?? SEED[key]) as Content<K>;
+  } catch {
+    return SEED[key]; // database not set up yet (for example during the very first build)
+  }
+}
+
+export function contentUpdatedAt(): Record<string, Date> {
+  const rows = db.select({ key: schema.siteContent.key, updatedAt: schema.siteContent.updatedAt }).from(schema.siteContent).all();
+  return Object.fromEntries(rows.map((r) => [r.key, r.updatedAt]));
 }

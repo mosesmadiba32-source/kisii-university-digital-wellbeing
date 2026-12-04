@@ -5,18 +5,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import content from "@/content/site-modals.json";
+import { useSiteText } from "@/components/site/SiteText";
 import { useSiteModals } from "./SiteModalsProvider";
 import { MODAL_PATHS, type ModalKey } from "./paths";
 
-const brand = content.brand;
 
 export function Brand({ prefix }: { prefix: string }) {
+  const { modals: { brand }, crest } = useSiteText();
   return (
     <div className={`${prefix}-brand`}>
       <Image
         className={`${prefix}-crest`}
-        src="/brand/kisii-university-crest.png"
+        src={crest}
         alt={brand.crestAlt}
         width={496}
         height={455}

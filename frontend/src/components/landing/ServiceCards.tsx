@@ -1,16 +1,17 @@
 import Link from "next/link";
 import { BookOpen, CalendarDays, HeartPulse, LifeBuoy } from "lucide-react";
-import { CARDS, LINKS } from "@/content/landing";
+import { getPublicContent } from "@/lib/server/content";
 import UrgentLink from "@/components/urgent/UrgentLink";
 
 const ICONS = { HeartPulse, CalendarDays, BookOpen, LifeBuoy } as const;
 
-export default function ServiceCards() {
+export default async function ServiceCards() {
+  const { cards: CARDS } = await getPublicContent("site.landing");
   return (
     <section className="lp-cards-section" aria-label="Services">
       <ul className="lp-canvas lp-cards">
         {CARDS.map((card) => {
-          const Icon = ICONS[card.icon];
+          const Icon = ICONS[card.icon as keyof typeof ICONS] ?? HeartPulse;
           const inner = (
             <>
               <span className="lp-card-icon" aria-hidden="true">
@@ -24,7 +25,7 @@ export default function ServiceCards() {
           );
           return (
             <li key={card.title}>
-              {card.href === LINKS.urgentSupport ? (
+              {card.href === "/urgent-support" ? (
                 <UrgentLink className="lp-card">{inner}</UrgentLink>
               ) : (
                 <Link href={card.href} className="lp-card">

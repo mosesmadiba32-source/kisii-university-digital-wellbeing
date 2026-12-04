@@ -1,0 +1,1052 @@
+{
+  "app.settings": {
+    "platformName": "Kisii University Digital Wellbeing",
+    "tagline": "Together. We Thrive.",
+    "supportEmail": "support@example.ac.ke",
+    "crest": "/brand/kisii-university-crest.png",
+    "timeZone": "Africa/Nairobi (EAT, UTC+3)",
+    "retention": {
+      "closedRequestsMonths": 12,
+      "auditMonths": 12,
+      "inactiveStudentMonths": 24
+    },
+    "security": {
+      "sessionDays": 7,
+      "requestsPerHour": 5,
+      "messagesPerHour": 30
+    },
+    "contactCheckDays": 30
+  },
+  "admin.shell": {
+    "areaTitle": "Digital Wellbeing\nAdmin",
+    "nav": [
+      {
+        "label": "Dashboard",
+        "icon": "home",
+        "href": "/admin"
+      },
+      {
+        "label": "Requests",
+        "icon": "mail",
+        "href": "/admin/requests"
+      },
+      {
+        "label": "Helpers",
+        "icon": "users",
+        "href": "/admin/helpers"
+      },
+      {
+        "label": "Content",
+        "icon": "edit",
+        "href": "/admin/content"
+      },
+      {
+        "label": "Urgent help",
+        "icon": "alert",
+        "href": "/admin/urgent-help"
+      },
+      {
+        "label": "Students",
+        "icon": "users",
+        "href": "/admin/students"
+      },
+      {
+        "label": "Subscribers",
+        "icon": "star",
+        "href": "/admin/subscribers"
+      },
+      {
+        "label": "Activity log",
+        "icon": "clock",
+        "href": "/admin/activity"
+      },
+      {
+        "label": "Settings",
+        "icon": "settings",
+        "href": "/admin/settings"
+      }
+    ],
+    "signOut": "Sign Out",
+    "searchPlaceholder": "Search requests, helpers, or content…",
+    "viewStudentSite": "View Student Site",
+    "notifications": "Notifications",
+    "noNotifications": "No notifications yet.",
+    "markRead": "Mark all as read",
+    "menu": "Menu",
+    "footerLinks": [
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy"
+      },
+      {
+        "label": "Terms of Use",
+        "href": "/terms"
+      },
+      {
+        "label": "Help Center",
+        "href": "/admin/guidelines"
+      }
+    ],
+    "copyright": "© 2026 Kisii University. All rights reserved.",
+    "getHelp": "Get Help",
+    "viewDetails": "View Details",
+    "viewAll": "View All",
+    "statuses": {
+      "OPEN": "Received",
+      "ASSIGNED": "Assigned",
+      "IN_PROGRESS": "In Progress",
+      "CLOSED": "Closed",
+      "CANCELLED": "Cancelled"
+    },
+    "helperTypes": {
+      "COUNSELLOR": "Counsellor",
+      "PEER": "Peer Counsellor"
+    },
+    "availability": {
+      "ON_DUTY": "On Duty",
+      "ON_BREAK": "On Break",
+      "OFFLINE": "Offline"
+    },
+    "roles": {
+      "ADMIN": "Admin",
+      "HELPER": "Helper",
+      "SEEKER": "Student"
+    },
+    "showing": "Showing {from}–{to} of {total}",
+    "none": "Nothing here yet.",
+    "save": "Save Changes",
+    "saved": "Saved.",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "refPrefix": "DW"
+  },
+  "admin.dashboard": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening"
+    },
+    "cards": {
+      "open": "Open Requests",
+      "waiting": "Waiting >24h",
+      "nothingWaiting": "Nothing Waiting",
+      "helpers": "Helpers Available",
+      "checkins": "Check-ins This Week"
+    },
+    "attentionTitle": "NEEDS ATTENTION NOW",
+    "attention": {
+      "unassigned": "{n} requests have no helper assigned",
+      "unassignedOne": "1 request has no helper assigned",
+      "urgent": "{n} urgent call-back requests are waiting",
+      "urgentOne": "1 urgent call-back request is waiting",
+      "noHelper": "No helper is on duty right now",
+      "contacts": "{n} urgent help contacts need checking",
+      "allClear": "All clear. Nothing needs attention right now."
+    },
+    "assign": "Assign",
+    "reassign": "Reassign",
+    "chartTitle": "Requests per Week (Last 8 Weeks)",
+    "moodTitle": "Mood Trend (This Week)",
+    "moodTotal": "Total",
+    "latestTitle": "Latest Requests",
+    "columns": {
+      "ref": "Ref Code",
+      "type": "Type",
+      "date": "Date",
+      "status": "Status",
+      "helper": "Helper",
+      "action": "Action"
+    },
+    "helpersTitle": "Helpers on Duty",
+    "viewAllHelpers": "View all {n}",
+    "openCount": "{n} open",
+    "noHelpersOnDuty": "No helper is on duty right now.",
+    "shortcutsTitle": "Quick Edit Shortcuts",
+    "shortcuts": [
+      {
+        "label": "Edit Home Page Text",
+        "icon": "home",
+        "href": "/admin/content?key=seeker.home"
+      },
+      {
+        "label": "Manage Topics",
+        "icon": "grid",
+        "href": "/admin/content?key=seeker.topics"
+      },
+      {
+        "label": "Manage Services",
+        "icon": "briefcase",
+        "href": "/admin/content?key=seeker.services"
+      },
+      {
+        "label": "Edit Experts Panel",
+        "icon": "users",
+        "href": "/admin/content?key=seeker.experts"
+      },
+      {
+        "label": "Update Contacts",
+        "icon": "mail",
+        "href": "/admin/content?key=seeker.footer"
+      },
+      {
+        "label": "Edit Footer",
+        "icon": "settings",
+        "href": "/admin/content?key=seeker.footer"
+      }
+    ],
+    "activityTitle": "Recent Activity"
+  },
+  "admin.requests": {
+    "title": "Requests Management",
+    "subtitle": "Manage student requests and assign helpers. Messages are private between the student and their helper.",
+    "cards": {
+      "open": "Open Requests",
+      "waiting": "Waiting >24h",
+      "assigned": "Assigned",
+      "closed": "Closed This Month"
+    },
+    "filterBy": "Filter by:",
+    "allStatuses": "All Statuses",
+    "allTypes": "All Types",
+    "allHelpers": "All Helpers",
+    "ranges": {
+      "7": "Last 7 days",
+      "30": "Last 30 days",
+      "90": "Last 90 days",
+      "all": "All time"
+    },
+    "apply": "Apply",
+    "reset": "Reset Filters",
+    "columns": {
+      "ref": "Ref Code",
+      "type": "Type",
+      "mode": "Meeting",
+      "date": "Date",
+      "status": "Status",
+      "helper": "Helper",
+      "actions": "Actions"
+    },
+    "assign": "Assign",
+    "reassign": "Reassign",
+    "chooseHelper": "Choose a helper",
+    "assignTitle": "Assign {ref}",
+    "assignHint": "The helper is notified and becomes the only person who can read this request's messages.",
+    "assignButton": "Assign Helper",
+    "errors": {
+      "helper": "Choose a helper who is active.",
+      "closed": "This request is already closed.",
+      "missing": "Request not found."
+    },
+    "empty": "No requests match these filters."
+  },
+  "admin.helpers": {
+    "title": "Helpers Management",
+    "subtitle": "Manage your mental health helpers and track their activity.",
+    "cards": {
+      "total": "Total Helpers",
+      "active": "On Duty Now",
+      "break": "On Break",
+      "handled": "Closed This Month"
+    },
+    "listTitle": "Helpers List",
+    "invite": "Invite Helper",
+    "columns": {
+      "photo": "Photo",
+      "name": "Name",
+      "role": "Role",
+      "status": "Status",
+      "open": "Open Requests",
+      "actions": "Actions"
+    },
+    "view": "View",
+    "email": "Email",
+    "performanceTitle": "Helper Performance",
+    "responseRate": "Response Rate",
+    "buckets": {
+      "fast": "Responded ≤ 1h",
+      "medium": "Responded ≤ 6h",
+      "slow": "Over 6h"
+    },
+    "noData": "No replies yet.",
+    "detailsTitle": "Helper Details",
+    "lastActive": "Last Active",
+    "joined": "Joined",
+    "changeRole": "Change Role",
+    "remove": "Remove Helper",
+    "removeConfirm": "Remove {name}? They will lose access to the helper pages.",
+    "removeBlocked": "Reassign their {n} open requests first.",
+    "inviteTitle": "Invite a Helper",
+    "inviteName": "Full name",
+    "inviteEmail": "Google email address",
+    "inviteType": "Role",
+    "inviteSend": "Create Invite",
+    "inviteHint": "The person signs in with Google using this email within 7 days. They then land on the helper pages.",
+    "invitesTitle": "Pending Invites",
+    "expires": "Expires",
+    "cancelInvite": "Cancel",
+    "activityTitle": "Recent Activity",
+    "guidelinesTitle": "Helper Guidelines",
+    "guidelinesText": "Ensure helpers follow our wellbeing guidelines and maintain student confidentiality at all times.",
+    "guidelinesLink": "View Guidelines",
+    "errors": {
+      "email": "Enter a valid email address.",
+      "name": "Enter the helper's name (2 to 60 characters).",
+      "exists": "This email already belongs to a staff member."
+    }
+  },
+  "admin.content": {
+    "title": "Content Management",
+    "subtitle": "Edit and update the content that appears on the student website.",
+    "tabs": [
+      {
+        "label": "Home Text",
+        "icon": "home",
+        "key": "seeker.home"
+      },
+      {
+        "label": "Topics",
+        "icon": "list",
+        "key": "seeker.topics"
+      },
+      {
+        "label": "Services",
+        "icon": "heart",
+        "key": "seeker.services"
+      },
+      {
+        "label": "Experts Panel",
+        "icon": "users",
+        "key": "seeker.experts"
+      },
+      {
+        "label": "Contacts & Footer",
+        "icon": "mail",
+        "key": "seeker.footer"
+      },
+      {
+        "label": "Landing Page",
+        "icon": "grid",
+        "key": "site.landing"
+      }
+    ],
+    "moreLabel": "All other sections",
+    "sections": {
+      "seeker.home": {
+        "name": "Home Page",
+        "preview": "/home"
+      },
+      "seeker.topics": {
+        "name": "Topics",
+        "preview": "/explore"
+      },
+      "seeker.services": {
+        "name": "Services",
+        "preview": "/services"
+      },
+      "seeker.experts": {
+        "name": "Experts Panel",
+        "preview": "/about-us/experts"
+      },
+      "seeker.footer": {
+        "name": "Contacts & Footer",
+        "preview": "/home"
+      },
+      "seeker.nav": {
+        "name": "Student Top Menu",
+        "preview": "/home"
+      },
+      "seeker.explore": {
+        "name": "Explore Page",
+        "preview": "/explore"
+      },
+      "seeker.topicPage": {
+        "name": "Topic Page Layout",
+        "preview": "/explore"
+      },
+      "seeker.counselling": {
+        "name": "Counselling & Support Page",
+        "preview": "/services/counselling"
+      },
+      "seeker.options": {
+        "name": "Support Options Page",
+        "preview": "/services/options"
+      },
+      "seeker.book": {
+        "name": "Book a Session Form",
+        "preview": "/services/book"
+      },
+      "seeker.requests": {
+        "name": "My Requests Page",
+        "preview": "/my-requests"
+      },
+      "seeker.thread": {
+        "name": "Request Conversation (student)",
+        "preview": "/my-requests"
+      },
+      "seeker.notifications": {
+        "name": "Notification Messages",
+        "preview": "/home"
+      },
+      "seeker.about": {
+        "name": "About Page",
+        "preview": "/about-us"
+      },
+      "site.landing": {
+        "name": "Landing Page",
+        "preview": "/"
+      },
+      "site.modals": {
+        "name": "Sign-in, Getting Started, Terms, Privacy and About popups",
+        "preview": "/sign-in"
+      },
+      "staff.guidelines": {
+        "name": "Staff Guidelines",
+        "preview": "/admin/guidelines"
+      },
+      "admin.shell": {
+        "name": "Admin: menu and shared words",
+        "preview": "/admin"
+      },
+      "admin.dashboard": {
+        "name": "Admin: Dashboard",
+        "preview": "/admin"
+      },
+      "admin.requests": {
+        "name": "Admin: Requests page",
+        "preview": "/admin/requests"
+      },
+      "admin.helpers": {
+        "name": "Admin: Helpers page",
+        "preview": "/admin/helpers"
+      },
+      "admin.content": {
+        "name": "Admin: Content page",
+        "preview": "/admin/content"
+      },
+      "admin.urgent": {
+        "name": "Admin: Urgent help page",
+        "preview": "/admin/urgent-help"
+      },
+      "admin.students": {
+        "name": "Admin: Students page",
+        "preview": "/admin/students"
+      },
+      "admin.subscribers": {
+        "name": "Admin: Subscribers page",
+        "preview": "/admin/subscribers"
+      },
+      "admin.activity": {
+        "name": "Admin: Activity log page",
+        "preview": "/admin/activity"
+      },
+      "admin.settings": {
+        "name": "Admin: Settings page",
+        "preview": "/admin/settings"
+      },
+      "helper.shell": {
+        "name": "Helper: menu and shared words",
+        "preview": ""
+      },
+      "helper.dashboard": {
+        "name": "Helper: Dashboard",
+        "preview": ""
+      },
+      "helper.requests": {
+        "name": "Helper: My Requests",
+        "preview": ""
+      },
+      "helper.request": {
+        "name": "Helper: Request conversation",
+        "preview": ""
+      },
+      "helper.profile": {
+        "name": "Helper: Profile",
+        "preview": ""
+      },
+      "notify": {
+        "name": "Automatic notification texts",
+        "preview": ""
+      }
+    },
+    "editorTitle": "Edit: {name}",
+    "editorHint": "Change the words, links and photos below, then press Save Changes. Changes appear immediately on the site.",
+    "tipsTitle": "Quick Tips",
+    "tips": [
+      "Keep language simple and supportive.",
+      "Use inclusive and positive wording.",
+      "Changes appear immediately on the student site."
+    ],
+    "previewTitle": "Live Preview",
+    "previewNote": "This is the real page. It reloads after you save.",
+    "overviewTitle": "Content Sections Overview",
+    "columns": {
+      "section": "Section",
+      "updated": "Last Updated",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "published": "Published",
+    "notSaved": "Using starting text",
+    "edit": "Edit",
+    "add": "Add item",
+    "removeItem": "Remove",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "upload": "Upload Photo",
+    "uploadHint": "PNG, JPG or WebP, up to 3 MB.",
+    "uploading": "Uploading…",
+    "activityTitle": "Recent Activity",
+    "guidelinesTitle": "Content Guidelines",
+    "guidelines": [
+      "Keep content supportive and positive.",
+      "Respect student privacy.",
+      "Use official and verified information.",
+      "Follow university brand guidelines."
+    ],
+    "guidelinesLink": "View Guidelines",
+    "errors": {
+      "shape": "This change does not fit the page layout. Reload the page and try again.",
+      "long": "One of the texts is too long (max 5000 characters).",
+      "unknown": "Unknown section."
+    }
+  },
+  "admin.urgent": {
+    "title": "Urgent Help Settings",
+    "subtitle": "Edit the \"Need help now\" panel students see when they need help fast.",
+    "cards": {
+      "contacts": "Help Contacts",
+      "oldest": "Oldest Check",
+      "never": "Never Checked",
+      "needs": "Contacts Need Checking",
+      "needsOne": "Contact Needs Checking",
+      "overwhelmed": "Overwhelmed Check-ins This Week"
+    },
+    "contactsTitle": "Help Contacts",
+    "add": "Add Contact",
+    "columns": {
+      "order": "Order",
+      "icon": "Icon",
+      "name": "Name",
+      "phone": "Phone / Link",
+      "hours": "Available",
+      "checked": "Last Checked",
+      "shown": "Shown",
+      "actions": "Actions"
+    },
+    "checked": "Checked",
+    "edit": "Edit",
+    "delete": "Delete",
+    "never": "Never",
+    "needsChecking": "Needs checking",
+    "notShown": "Not shown: {reason}",
+    "summary": "{n} contacts · {shown} shown to students",
+    "deleteConfirm": "Delete {name}? Students will no longer see it.",
+    "keepOne": "Keep at least one contact shown to students.",
+    "previewTitle": "Live Preview",
+    "previewNote": "This is the real panel students see. It reloads after you save.",
+    "panelTextTitle": "Panel Text",
+    "activityTitle": "Recent Activity",
+    "checklistTitle": "Safety Checklist",
+    "checklist": [
+      "Call every number once a month, then press Checked.",
+      "Keep at least one contact shown at all times.",
+      "Use official numbers only."
+    ],
+    "checklistLink": "View Guidelines",
+    "form": {
+      "titleAdd": "Add Contact",
+      "titleEdit": "Edit Contact",
+      "name": "Name (use a new line to break it in two)",
+      "description": "Short description",
+      "type": "Button type",
+      "types": {
+        "CALL": "Phone call",
+        "LINK": "Link to a page"
+      },
+      "phone": "Phone number",
+      "href": "Link (starts with / or https://)",
+      "buttonLabel": "Button text",
+      "icon": "Icon",
+      "iconStyle": "Icon colour",
+      "hours": "Available (for example 24/7)",
+      "shown": "Show to students",
+      "save": "Save Contact"
+    },
+    "errors": {
+      "invalid": "Check the fields: name up to 48 characters, description up to 60, button text up to 24, and a valid phone number or link.",
+      "settings": "Check the panel text: one of the fields is empty or too long."
+    }
+  },
+  "admin.students": {
+    "title": "Students",
+    "subtitle": "Student accounts are private codes. Names and emails are never stored.",
+    "cards": {
+      "total": "Signed-up Students",
+      "active": "Active This Week",
+      "new": "New This Month",
+      "blocked": "Blocked Accounts"
+    },
+    "listTitle": "Student Accounts",
+    "search": "Search by code…",
+    "columns": {
+      "code": "Student Code",
+      "first": "First Sign-in",
+      "last": "Last Active",
+      "method": "Sign-in Method",
+      "requests": "Requests",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "methods": {
+      "google": "Google",
+      "kisii": "Kisii University",
+      "dev": "Test login"
+    },
+    "active": "Active",
+    "blocked": "Blocked",
+    "view": "View",
+    "block": "Block",
+    "unblock": "Unblock",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "quickTitle": "Quick Actions",
+    "notice": "Send Notice to All Students",
+    "export": "Export Totals",
+    "noticeTitle": "Notice title",
+    "noticeBody": "Notice text",
+    "noticeSend": "Send to All Students",
+    "noticeSent": "Notice sent to {n} students.",
+    "privacyTitle": "Privacy Rules",
+    "privacy": [
+      "No names or emails are stored.",
+      "Moods are shown as totals only.",
+      "Messages are read only by the assigned helper."
+    ],
+    "detailsTitle": "Account Details",
+    "details": {
+      "code": "Code",
+      "first": "First Sign-in",
+      "last": "Last Active",
+      "requests": "Requests",
+      "status": "Status",
+      "reason": "Reason"
+    },
+    "pickOne": "Choose View on a student to see account details.",
+    "blockReason": "Reason for blocking (for example: spam requests)",
+    "blockButton": "Block Account",
+    "unblockButton": "Unblock Account",
+    "blockHint": "A blocked student can still read every page and open Need help now, but cannot send new requests or messages.",
+    "activityTitle": "Recent Activity",
+    "moodTitle": "Mood Totals This Week",
+    "moodNote": "Totals only — no student is linked to a mood.",
+    "errors": {
+      "reason": "Give a reason (3 to 120 characters).",
+      "notice": "Write a title (up to 80 characters) and a text (up to 500 characters)."
+    }
+  },
+  "admin.subscribers": {
+    "title": "Subscribers",
+    "subtitle": "People who joined \"Stay Updated\" on the student site. They agreed to receive updates by email.",
+    "cards": {
+      "total": "Total Subscribers",
+      "new": "New This Month",
+      "unsub": "Unsubscribed This Month",
+      "last": "Last Update Sent",
+      "never": "Never"
+    },
+    "listTitle": "Subscriber List",
+    "search": "Search email…",
+    "export": "Export CSV",
+    "columns": {
+      "email": "Email",
+      "joined": "Joined",
+      "source": "Source",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "statuses": {
+      "SUBSCRIBED": "Subscribed",
+      "UNSUBSCRIBED": "Unsubscribed"
+    },
+    "remove": "Remove",
+    "removeConfirm": "Remove {email} permanently?",
+    "chartTitle": "New Subscribers (Last 8 Weeks)",
+    "sendTitle": "Send an Update",
+    "subject": "Subject",
+    "message": "Message",
+    "subjectPlaceholder": "For example: Exam stress week starts Monday",
+    "messagePlaceholder": "Write the update. Keep it short and supportive.",
+    "send": "Send to {n} Subscribers",
+    "sendNote": "Each email includes an unsubscribe link.",
+    "mailOff": "Email sending is not set up yet. Add SMTP_URL and MAIL_FROM to the server settings (manual section 9).",
+    "sent": "Update sent to {n} subscribers.",
+    "activityTitle": "Recent Activity",
+    "errors": {
+      "fields": "Write a subject (up to 120 characters) and a message (up to 5000 characters).",
+      "send": "Sending failed. Check the email settings."
+    }
+  },
+  "admin.activity": {
+    "title": "Activity Log",
+    "subtitle": "Every change made by admins and helpers. Entries cannot be edited or deleted.",
+    "cards": {
+      "week": "Actions This Week",
+      "content": "Content Changes",
+      "assigned": "Requests Assigned",
+      "blocked": "Accounts Blocked"
+    },
+    "allPeople": "All People",
+    "allAreas": "All Areas",
+    "export": "Export CSV",
+    "listTitle": "Activity",
+    "columns": {
+      "time": "Time",
+      "person": "Person",
+      "role": "Role",
+      "action": "Action",
+      "area": "Area",
+      "item": "Item",
+      "details": "Details"
+    },
+    "view": "View",
+    "system": "System",
+    "student": "Student",
+    "detailsTitle": "Entry Details",
+    "details": {
+      "when": "When",
+      "person": "Person",
+      "area": "Area",
+      "change": "Change",
+      "before": "Before",
+      "after": "After"
+    },
+    "pickOne": "Choose View on an entry to see its details.",
+    "noMessages": "Student messages are never shown in the log.",
+    "chartTitle": "Actions by Type (This Week)",
+    "rulesTitle": "Log Rules",
+    "rules": [
+      "Entries can't be changed or deleted.",
+      "Kept for the time set in Settings.",
+      "Students appear only as codes."
+    ],
+    "actions": {
+      "request.create": "Received",
+      "request.assign": "Assigned",
+      "request.reassign": "Reassigned",
+      "request.accept": "Accepted",
+      "request.session": "Session set",
+      "request.close": "Closed",
+      "request.cancel": "Cancelled",
+      "request.return": "Returned",
+      "content.edit": "Edited",
+      "urgent.edit": "Edited",
+      "urgent.add": "Added",
+      "urgent.delete": "Deleted",
+      "urgent.check": "Checked",
+      "urgent.toggle": "Shown / hidden",
+      "urgent.order": "Reordered",
+      "student.block": "Blocked",
+      "student.unblock": "Unblocked",
+      "student.notice": "Notice sent",
+      "staff.invite": "Invited",
+      "staff.invite.cancel": "Invite cancelled",
+      "staff.accept": "Accepted invite",
+      "staff.role": "Role changed",
+      "staff.remove": "Removed",
+      "staff.availability": "Status changed",
+      "staff.profile": "Profile updated",
+      "subscriber.remove": "Removed",
+      "subscriber.send": "Update sent",
+      "subscriber.export": "Exported",
+      "settings.edit": "Edited",
+      "auth.signin": "Signed in",
+      "media.upload": "Uploaded",
+      "retention.run": "Old records removed",
+      "export": "Exported"
+    }
+  },
+  "admin.settings": {
+    "title": "Settings",
+    "subtitle": "Control sign-in, admin access, privacy and how the platform runs.",
+    "tabs": {
+      "general": "General",
+      "signin": "Sign-in",
+      "roles": "Admins & Roles",
+      "privacy": "Privacy & Data",
+      "security": "Security"
+    },
+    "generalTitle": "General",
+    "fields": {
+      "platformName": "Platform Name",
+      "tagline": "Tagline",
+      "crest": "University Crest",
+      "supportEmail": "Support Email",
+      "timeZone": "Time Zone"
+    },
+    "crestHint": "PNG, at least 512 × 512 px.",
+    "replaceImage": "Replace Image",
+    "rolesTitle": "Admins & Roles",
+    "inviteAdmin": "Invite Staff",
+    "roleColumns": {
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "added": "Added",
+      "actions": "Actions"
+    },
+    "mainAdmin": "Main Admin",
+    "cannotRemove": "Cannot be removed",
+    "remove": "Remove",
+    "changeRole": "Change Role",
+    "inviteHint": "New staff sign in with Google using the invited email within 7 days.",
+    "inviteRoles": {
+      "ADMIN": "Admin",
+      "COUNSELLOR": "Counsellor",
+      "PEER": "Peer Counsellor"
+    },
+    "signinTitle": "Sign-in Methods",
+    "google": "Google Sign-in",
+    "kisii": "Kisii University Login",
+    "connected": "Connected",
+    "notConnected": "Not connected: add the Google keys to the server settings (manual section 9)",
+    "waitingIt": "Waiting for university IT",
+    "signinNote": "Passwords are never stored. Students are saved only as a private code.",
+    "privacyTitle": "Privacy & Data",
+    "privacyFields": {
+      "closedRequestsMonths": "Keep closed requests for",
+      "auditMonths": "Keep activity log for",
+      "inactiveStudentMonths": "Delete inactive student accounts after"
+    },
+    "months": "{n} months",
+    "moodData": "Show mood data to admins",
+    "totalsOnly": "Totals only",
+    "securityTitle": "Security",
+    "securityFields": {
+      "sessionDays": "Sign-in session length",
+      "requestsPerHour": "Booking requests per student",
+      "messagesPerHour": "Messages per person"
+    },
+    "days": "{n} days",
+    "perHour": "{n} per hour",
+    "encryption": "Message encryption",
+    "encryptionOn": "On (AES-256)",
+    "devLogin": "Test login (laptop only)",
+    "devOn": "On: turn off before going live",
+    "devOff": "Off",
+    "checkDays": "Urgent contacts need checking after",
+    "recentTitle": "Recent Settings Changes",
+    "errors": {
+      "fields": "Check the fields: name and tagline are required and short; email must be valid."
+    }
+  },
+  "admin.search": {
+    "title": "Search",
+    "subtitle": "Results for \"{q}\"",
+    "requests": "Requests",
+    "helpers": "Helpers",
+    "content": "Content sections",
+    "nothing": "Nothing found. Search by request code (for example DW-2026-1001), helper name or section name."
+  },
+  "staff.guidelines": {
+    "title": "Staff Guidelines",
+    "subtitle": "How we look after students and their information. Read before your first shift.",
+    "sections": [
+      {
+        "title": "Confidentiality",
+        "points": [
+          "Only the assigned helper reads a student's messages.",
+          "Never copy a student's messages outside this platform.",
+          "Students appear to staff only as a code. Never try to find out who a student is unless the student tells you and it is needed for their safety."
+        ]
+      },
+      {
+        "title": "Responding",
+        "points": [
+          "Reply to new requests within 6 hours during working days.",
+          "Urgent call-back requests come first.",
+          "If you cannot help, use Return to Admin so another helper can take it."
+        ]
+      },
+      {
+        "title": "Safety",
+        "points": [
+          "If a student is in immediate danger, follow the university's emergency procedure and use the numbers in Need help now.",
+          "Write down what was done in the conversation so the next helper understands.",
+          "Close a request only when the student has been helped or no longer needs support."
+        ]
+      },
+      {
+        "title": "Content and contacts",
+        "points": [
+          "Use official and verified information only.",
+          "Call every urgent help number once a month and press Checked.",
+          "Keep language simple, kind and free of judgement."
+        ]
+      }
+    ]
+  },
+  "helper.shell": {
+    "areaTitle": "Digital Wellbeing\nHelper",
+    "nav": [
+      {
+        "label": "Dashboard",
+        "icon": "home",
+        "href": "/helper"
+      },
+      {
+        "label": "My Requests",
+        "icon": "mail",
+        "href": "/helper/requests"
+      },
+      {
+        "label": "My Profile",
+        "icon": "user",
+        "href": "/helper/profile"
+      },
+      {
+        "label": "Guidelines",
+        "icon": "shield",
+        "href": "/helper/guidelines"
+      }
+    ],
+    "footerLinks": [
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy"
+      },
+      {
+        "label": "Terms of Use",
+        "href": "/terms"
+      },
+      {
+        "label": "Help Center",
+        "href": "/helper/guidelines"
+      }
+    ]
+  },
+  "helper.dashboard": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening"
+    },
+    "cards": {
+      "assigned": "Waiting for You to Accept",
+      "active": "In Progress",
+      "reply": "Waiting for Your Reply",
+      "closed": "Closed This Month"
+    },
+    "statusTitle": "My Status",
+    "statusHint": "Admins assign new requests to helpers who are On Duty.",
+    "queueTitle": "My Requests",
+    "columns": {
+      "ref": "Ref Code",
+      "type": "Type",
+      "mode": "Meeting",
+      "received": "Received",
+      "status": "Status",
+      "last": "Last Message",
+      "action": "Action"
+    },
+    "open": "Open",
+    "empty": "No requests are assigned to you right now.",
+    "sessionsTitle": "Upcoming Sessions",
+    "noSessions": "No sessions set.",
+    "urgentTitle": "Urgent Help Numbers",
+    "urgentNote": "The same numbers students see in Need help now.",
+    "guidelinesTitle": "Helper Guidelines",
+    "guidelinesText": "Keep every conversation confidential. Reply within 6 hours on working days.",
+    "guidelinesLink": "View Guidelines"
+  },
+  "helper.requests": {
+    "title": "My Requests",
+    "subtitle": "Requests assigned to you. Only you and the student can read the messages.",
+    "tabs": {
+      "active": "Active",
+      "closed": "Closed"
+    },
+    "columns": {
+      "ref": "Ref Code",
+      "type": "Type",
+      "mode": "Meeting",
+      "preferred": "Preferred Time",
+      "received": "Received",
+      "status": "Status",
+      "action": "Action"
+    },
+    "open": "Open",
+    "empty": "Nothing here."
+  },
+  "helper.request": {
+    "back": "Back to My Requests",
+    "detailsTitle": "Request Details",
+    "details": {
+      "student": "Student",
+      "type": "Type",
+      "meeting": "Meeting",
+      "preferred": "Preferred Time",
+      "received": "Received",
+      "status": "Status",
+      "session": "Session"
+    },
+    "conversationTitle": "Conversation",
+    "firstMessage": "Student's first message",
+    "noFirstMessage": "The student did not write a message.",
+    "you": "You",
+    "student": "Student",
+    "replyPlaceholder": "Write a reply to the student…",
+    "send": "Send Reply",
+    "accept": "Accept Request",
+    "acceptHint": "Accept to tell the student you are taking care of their request.",
+    "sessionTitle": "Set a Session",
+    "sessionDate": "Date and time",
+    "sessionNote": "Place or link (for example: Counselling Office, Room B12)",
+    "sessionSave": "Save Session",
+    "closeTitle": "Finish",
+    "close": "Close Request",
+    "closeConfirm": "Close this request? The student can no longer reply here.",
+    "returnAdmin": "Return to Admin",
+    "returnConfirm": "Return this request so an admin can assign someone else?",
+    "closedNote": "This request is closed.",
+    "errors": {
+      "text": "Write a message (up to 2000 characters).",
+      "rate": "You have sent many messages in the last hour. Please wait a moment.",
+      "session": "Choose a future date and time, and add a place or link (up to 120 characters).",
+      "state": "This request is not open for that action."
+    }
+  },
+  "helper.profile": {
+    "title": "My Profile",
+    "subtitle": "How students and admins see you.",
+    "name": "Display name (students see this)",
+    "photo": "Photo",
+    "role": "Role",
+    "email": "Sign-in email",
+    "save": "Save Profile",
+    "errors": {
+      "name": "Enter a name (2 to 60 characters)."
+    }
+  },
+  "notify": {
+    "adminNewRequest": "New request {ref}",
+    "adminNewRequestBody": "A student sent a {type} request. Assign a helper.",
+    "adminUrgent": "URGENT: call-back requested {ref}",
+    "adminReturned": "Request {ref} returned",
+    "adminReturnedBody": "The helper returned this request. Assign someone else.",
+    "helperAssigned": "New request assigned: {ref}",
+    "helperAssignedBody": "Open it to read the student's message and accept it.",
+    "helperUnassigned": "Request {ref} moved to another helper",
+    "helperMessage": "New message on {ref}",
+    "helperCancelled": "Request {ref} was cancelled by the student",
+    "studentAssigned": "A helper has been assigned",
+    "studentAssignedBody": "{name} will contact you about your request {ref}.",
+    "studentAccepted": "Your request is in progress",
+    "studentAcceptedBody": "{name} accepted your request {ref}.",
+    "studentMessage": "New reply from {name}",
+    "studentMessageBody": "You have a new message about your request {ref}.",
+    "studentSession": "Session set for {ref}",
+    "studentSessionBody": "{when}: {note}",
+    "studentClosed": "Request {ref} closed",
+    "studentClosedBody": "This request is closed. You can book a new session at any time."
+  }
+}

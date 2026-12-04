@@ -1,8 +1,9 @@
 import { LifeBuoy } from "lucide-react";
-import { NEED_HELP } from "@/content/landing";
+import { getPublicContent } from "@/lib/server/content";
 import UrgentLink from "@/components/urgent/UrgentLink";
 
-export default function NeedHelpButton() {
+export default async function NeedHelpButton() {
+  const { needHelp: NEED_HELP } = await getPublicContent("site.landing");
   return (
     <UrgentLink className="lp-needhelp" hiddenWhenOpen>
       <LifeBuoy size={28} aria-hidden="true" />

@@ -1,18 +1,19 @@
 import Image from "next/image";
 import { ArrowRight, UserRound } from "lucide-react";
-import { HEADER } from "@/content/landing";
+import { getPublicContent } from "@/lib/server/content";
 import ModalLink from "@/components/modals/ModalLink";
 import { HeaderRibbon } from "./Decor";
 
-export default function SiteHeader() {
+export default async function SiteHeader() {
+  const [{ header: HEADER }, settings] = await Promise.all([getPublicContent("site.landing"), getPublicContent("app.settings")]);
   return (
     <header className="lp-header">
       <HeaderRibbon />
       <div className="lp-canvas lp-header-inner">
         <div className="lp-crest">
           <Image
-            src="/brand/kisii-university-crest.png"
-            alt="Kisii University crest"
+            src={settings.crest}
+            alt={HEADER.crestAlt}
             width={496}
             height={455}
             unoptimized

@@ -1,7 +1,8 @@
-import { FOOTER } from "@/content/landing";
+import { getPublicContent } from "@/lib/server/content";
 import ModalLink from "@/components/modals/ModalLink";
 
-export default function SiteFooter() {
+export default async function SiteFooter() {
+  const { footer: FOOTER } = await getPublicContent("site.landing");
   return (
     <footer className="lp-footer">
       <p className="lp-footer-line">

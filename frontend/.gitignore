@@ -43,3 +43,6 @@ next-env.d.ts
 # local database and secrets
 data/
 !.env.example
+
+# database backups
+backups/

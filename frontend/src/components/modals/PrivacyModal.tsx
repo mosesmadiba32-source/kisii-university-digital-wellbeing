@@ -5,11 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight, BookOpen, Check, Handshake, Lock, Settings, Shield, ShieldCheck } from "lucide-react";
-import content from "@/content/site-modals.json";
+import { useSiteText } from "@/components/site/SiteText";
 import { Brand, Wave } from "./parts";
 import { MODAL_PATHS } from "./paths";
 
-const c = content.privacy;
 
 function SectionIcon({ name }: { name: string }) {
   if (name === "handshake") return <Handshake fill="currentColor" stroke="#FFFFFF" />;
@@ -24,6 +23,7 @@ function SectionIcon({ name }: { name: string }) {
 }
 
 export default function PrivacyModal({ mode, closeButton, onDone }: { mode: "overlay" | "page"; closeButton: ReactNode; onDone?: () => void }) {
+  const c = useSiteText().modals.privacy;
   return (
     <div className="pp">
       <div className="pp-photo">

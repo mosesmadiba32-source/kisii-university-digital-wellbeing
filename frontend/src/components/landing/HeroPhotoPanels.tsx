@@ -5,9 +5,10 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Pause, Play } from "lucide-react";
-import { HERO_MOTION, HERO_PHOTOS } from "@/content/landing";
+import { useSiteText } from "@/components/site/SiteText";
 
 export default function HeroPhotoPanels() {
+  const { photos: HERO_PHOTOS, motion: HERO_MOTION } = useSiteText().landing;
   const count = HERO_PHOTOS.length;
   const [slide, setSlide] = useState<{ current: number; previous: number | null }>({
     current: 0,
@@ -34,7 +35,7 @@ export default function HeroPhotoPanels() {
       setSlide((s) => ({ previous: s.current, current: (s.current + 1) % count }));
     }, HERO_MOTION.holdMs + HERO_MOTION.fadeMs);
     return () => window.clearInterval(id);
-  }, [reduced, userPaused, hoverPaused, count]);
+  }, [reduced, userPaused, hoverPaused, count, HERO_MOTION.loop, HERO_MOTION.holdMs, HERO_MOTION.fadeMs]);
 
   const moving = HERO_MOTION.loop && !reduced;
 
@@ -60,7 +61,7 @@ export default function HeroPhotoPanels() {
               : "hero-slide";
           return (
             <div
-              key={photo.src}
+              key={`${i}-${photo.src}`}
               className={className}
               style={{
                 inset: photo.inset,

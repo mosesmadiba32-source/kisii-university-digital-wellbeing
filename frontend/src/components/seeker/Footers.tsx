@@ -1,8 +1,8 @@
 // src/components/seeker/Footers.tsx — BigFooter (Home) and SmallFooter (all other student pages).
-import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight, Heart, Mail, MapPin, Phone, Send, Zap } from "lucide-react";
 import SubscribeForm from "./SubscribeForm";
+import CrestImage from "@/components/site/Crest";
 
 type F = {
   contactTitle: string; email: string; phone: string; location: string; quickLinksTitle: string;
@@ -14,7 +14,7 @@ type F = {
 function Crest({ className }: { className: string }) {
   return (
     <div className={className}>
-      <Image src="/brand/kisii-university-crest.png" alt="Kisii University crest" width={496} height={455} unoptimized />
+      <CrestImage alt="Kisii University crest" />
       <p>
         <span>KISII</span>
         <span>UNIVERSITY</span>

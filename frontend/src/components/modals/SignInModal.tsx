@@ -6,13 +6,12 @@
 // - The email and password boxes are shown as designed but stay switched off.
 "use client";
 
-import Image from "next/image";
 import type { ReactNode } from "react";
 import { ArrowRight, EyeOff, Lock, Mail } from "lucide-react";
-import content from "@/content/site-modals.json";
+import { useSiteText } from "@/components/site/SiteText";
+import Crest from "@/components/site/Crest";
 import { Brand, GoTo, GoogleMark, Wave } from "./parts";
 
-const c = content.signin;
 const GOOGLE_ON = process.env.NEXT_PUBLIC_AUTH_GOOGLE_ENABLED === "true";
 const KISII_ON = process.env.NEXT_PUBLIC_AUTH_KISII_ENABLED === "true";
 
@@ -25,6 +24,7 @@ function AuthButton({ on, href, className, children }: { on: boolean; href: stri
 }
 
 export default function SignInModal({ mode, closeButton }: { mode: "overlay" | "page"; closeButton: ReactNode }) {
+  const c = useSiteText().modals.signin;
   return (
     <div className="si">
       {closeButton}
@@ -70,7 +70,7 @@ export default function SignInModal({ mode, closeButton }: { mode: "overlay" | "
         {c.google}
       </AuthButton>
       <AuthButton on={KISII_ON} href="/api/auth/kisii" className="si-alt si-alt-kisii">
-        <Image className="si-alt-crest" src="/brand/kisii-university-crest.png" alt="" width={496} height={455} unoptimized />
+        <Crest className="si-alt-crest" />
         {c.kisii}
       </AuthButton>
 

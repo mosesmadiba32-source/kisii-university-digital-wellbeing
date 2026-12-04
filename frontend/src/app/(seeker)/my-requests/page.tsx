@@ -4,6 +4,7 @@ import Link from "next/link";
 import { desc, eq } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { requireUser } from "@/lib/server/session";
+import { refCode, day } from "@/lib/format";
 import { getContent } from "@/lib/server/content";
 import { SmallFooter } from "@/components/seeker/Footers";
 
@@ -13,9 +14,9 @@ export const metadata: Metadata = { title: "My Requests | Kisii University Digit
 
 export default async function MyRequestsPage() {
   const user = await requireUser("/my-requests");
-  const [r, book, footer] = await Promise.all([getContent("seeker.requests"), getContent("seeker.book"), getContent("seeker.footer")]);
+  const [r, book, footer, shell] = await Promise.all([getContent("seeker.requests"), getContent("seeker.book"), getContent("seeker.footer"), getContent("admin.shell")]);
   const rows = db
-    .select({ id: schema.supportRequests.id, kind: schema.supportRequests.kind, mode: schema.supportRequests.mode, status: schema.supportRequests.status, createdAt: schema.supportRequests.createdAt })
+    .select({ id: schema.supportRequests.id, refNo: schema.supportRequests.refNo, kind: schema.supportRequests.kind, mode: schema.supportRequests.mode, status: schema.supportRequests.status, createdAt: schema.supportRequests.createdAt })
     .from(schema.supportRequests)
     .where(eq(schema.supportRequests.userId, user.id))
     .orderBy(desc(schema.supportRequests.createdAt))
@@ -32,10 +33,13 @@ export default async function MyRequestsPage() {
             <ul className="sk-reqs">
               {rows.map((x) => (
                 <li key={x.id}>
-                  <strong>{book.kinds[x.kind]}</strong>
-                  <span>{book.modes[x.mode]}</span>
-                  <span className={`sk-status sk-status-${x.status.toLowerCase()}`}>{r.status[x.status]}</span>
-                  <time dateTime={x.createdAt.toISOString()}>{r.sentOn} {x.createdAt.toISOString().slice(0, 10)}</time>
+                  <Link href={`/my-requests/${x.id}`} className="sk-req-link">
+                    <strong>{book.kinds[x.kind]}</strong>
+                    <span>{r.refLabel} {refCode(shell.refPrefix, x.refNo, x.createdAt)} · {book.modes[x.mode]}</span>
+                    <span className={`sk-status sk-status-${x.status.toLowerCase()}`}>{r.status[x.status]}</span>
+                    <time dateTime={x.createdAt.toISOString()}>{r.sentOn} {day(x.createdAt)}</time>
+                    <span className="sk-req-open">{r.open} →</span>
+                  </Link>
                 </li>
               ))}
             </ul>

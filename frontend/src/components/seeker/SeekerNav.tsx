@@ -2,12 +2,12 @@
 // crest + KISII UNIVERSITY, Home, Explore/Services/About dropdowns, notifications bell, account menu.
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { Bell, ChevronDown, UserRound } from "lucide-react";
 import Icon from "./Icon";
+import Crest from "@/components/site/Crest";
 import { markNotificationsRead } from "@/app/(seeker)/actions";
 
 type Child = { label: string; href: string };
@@ -46,7 +46,7 @@ export default function SeekerNav({ nav, notifications }: { nav: Nav; notificati
     <header className="sk-nav" ref={root}>
       <div className="sk-nav-in">
         <Link href="/home" className="sk-brand" aria-label="Kisii University Digital Wellbeing home">
-          <Image src="/brand/kisii-university-crest.png" alt="" width={496} height={455} unoptimized priority className="sk-brand-crest" />
+          <Crest priority className="sk-brand-crest" />
           <span className="sk-brand-text">
             <span>KISII</span>
             <span>UNIVERSITY</span>

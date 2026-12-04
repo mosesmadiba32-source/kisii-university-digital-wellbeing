@@ -1,0 +1,23 @@
+# /etc/systemd/system/kisii-wellbeing.service — keeps the site running and restarts it after a crash or reboot.
+# Install:  sudo cp deploy/kisii-wellbeing.service /etc/systemd/system/ && sudo systemctl daemon-reload
+#           sudo systemctl enable --now kisii-wellbeing
+[Unit]
+Description=Kisii University Digital Wellbeing
+After=network.target
+
+[Service]
+Type=simple
+User=wellbeing
+WorkingDirectory=/opt/kisii-wellbeing/frontend
+Environment=NODE_ENV=production
+Environment=PORT=3000
+ExecStart=/usr/bin/npm run start -- -p 3000 -H 127.0.0.1
+Restart=always
+RestartSec=5
+# Only this folder may be written to (database and photos live in ./data)
+ProtectSystem=full
+ReadWritePaths=/opt/kisii-wellbeing/frontend/data /opt/kisii-wellbeing/frontend/backups /opt/kisii-wellbeing/frontend/.next
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
