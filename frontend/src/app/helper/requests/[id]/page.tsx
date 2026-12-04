@@ -21,11 +21,11 @@ export default async function HelperRequestPage({ params, searchParams }: { para
   const { id } = await params;
   const me = await requireRole("HELPER", `/helper/requests/${id}`);
   const sp = await searchParams;
-  const r = db.select().from(schema.supportRequests).where(and(eq(schema.supportRequests.id, id), eq(schema.supportRequests.helperId, me.id))).get();
+  const r = (await db.select().from(schema.supportRequests).where(and(eq(schema.supportRequests.id, id), eq(schema.supportRequests.helperId, me.id))).get());
   if (!r) notFound(); // not assigned to this helper: it does not exist for them
   const [t, shell, book] = await Promise.all([getContent("helper.request"), getContent("admin.shell"), getContent("seeker.book")]);
-  const student = db.select({ hash: schema.users.subjectHash }).from(schema.users).where(eq(schema.users.id, r.userId)).get();
-  const { first, messages } = readConversation(r);
+  const student = (await db.select({ hash: schema.users.subjectHash }).from(schema.users).where(eq(schema.users.id, r.userId)).get());
+  const { first, messages } = await readConversation(r);
   const ref = await refOf(r);
   const open = r.status !== "CLOSED" && r.status !== "CANCELLED";
   const kenyaNow = new Date(nowMs() + 3 * 3600e3).toISOString().slice(0, 16);

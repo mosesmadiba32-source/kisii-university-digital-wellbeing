@@ -1,2 +1,0 @@
-# Daily backup at 02:30 (Kenya time), keeping 30 days. Install: sudo crontab -u wellbeing deploy/backup.cron
-30 2 * * * cd /opt/kisii-wellbeing/frontend && /usr/bin/npm run db:backup >> /opt/kisii-wellbeing/frontend/backups/backup.log 2>&1 && find /opt/kisii-wellbeing/frontend/backups -mindepth 1 -maxdepth 1 -type d -mtime +30 -exec rm -rf {} +

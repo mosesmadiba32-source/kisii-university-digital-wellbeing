@@ -23,7 +23,7 @@ export default async function ContentPage({ searchParams }: { searchParams: Prom
   const asked = typeof sp.key === "string" ? sp.key : t.tabs[0].key;
   const key = (asked in sections && asked in SEED ? asked : t.tabs[0].key) as SeedKey;
   const value = await getContent(key);
-  const updated = contentUpdatedAt();
+  const updated = await contentUpdatedAt();
   const activity = await recentActivity(["Content"], 5);
   const overview = t.tabs.map((x) => x.key);
 

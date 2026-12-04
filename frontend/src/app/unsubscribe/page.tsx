@@ -12,7 +12,7 @@ async function stop(form: FormData) {
   "use server";
   const token = String(form.get("t") ?? "");
   if (/^[a-f0-9]{32}$/.test(token)) {
-    db.update(schema.subscribers).set({ status: "UNSUBSCRIBED", unsubscribedAt: new Date() }).where(eq(schema.subscribers.token, token)).run();
+    (await db.update(schema.subscribers).set({ status: "UNSUBSCRIBED", unsubscribedAt: new Date() }).where(eq(schema.subscribers.token, token)).run());
   }
   redirect("/unsubscribe?done=1");
 }

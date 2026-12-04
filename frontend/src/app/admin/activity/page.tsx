@@ -25,16 +25,16 @@ export default async function ActivityPage({ searchParams }: { searchParams: Pro
   const [t, shell, req] = await Promise.all([getContent("admin.activity"), getContent("admin.shell"), getContent("admin.requests")]);
   const f = { who: one("who"), area: one("area"), range: ["7", "30", "90", "all"].includes(one("range")) ? one("range") : "7" };
   const where = activityWhere(f);
-  const total = db.select({ n: sql<number>`count(*)` }).from(A).where(where).get()?.n ?? 0;
+  const total = (await db.select({ n: sql<number>`count(*)` }).from(A).where(where).get())?.n ?? 0;
   const pages = Math.max(1, Math.ceil(total / PER_PAGE));
   const page = Math.min(Math.max(1, Number(one("page")) || 1), pages);
-  const rows = readActivity(where, PER_PAGE, (page - 1) * PER_PAGE);
-  const selected = one("entry") ? readActivity(eq(A.id, one("entry")), 1)[0] : undefined;
+  const rows = await readActivity(where, PER_PAGE, (page - 1) * PER_PAGE);
+  const selected = one("entry") ? (await readActivity(eq(A.id, one("entry")), 1))[0] : undefined;
   const words = t.actions as Record<string, string>;
   const week = gte(A.createdAt, new Date(nowMs() - 7 * 864e5));
-  const c = (w: SQL) => db.select({ n: sql<number>`count(*)` }).from(A).where(and(week, isNotNull(A.area), w)).get()?.n ?? 0;
-  const byType = db.select({ action: A.action, n: sql<number>`count(*)` }).from(A).where(and(week, isNotNull(A.area))).groupBy(A.action).orderBy(sql`count(*) desc`).limit(7).all();
-  const people = db.select({ id: schema.users.id, name: schema.users.displayName }).from(schema.users).where(inArray(schema.users.role, ["ADMIN", "HELPER"])).all();
+  const c = async (w: SQL) => (await db.select({ n: sql<number>`count(*)` }).from(A).where(and(week, isNotNull(A.area), w)).get())?.n ?? 0;
+  const byType = (await db.select({ action: A.action, n: sql<number>`count(*)` }).from(A).where(and(week, isNotNull(A.area))).groupBy(A.action).orderBy(sql`count(*) desc`).limit(7).all());
+  const people = (await db.select({ id: schema.users.id, name: schema.users.displayName }).from(schema.users).where(inArray(schema.users.role, ["ADMIN", "HELPER"])).all());
   const qs = (extra: Record<string, string>) => `/admin/activity?${new URLSearchParams({ ...(f.who && { who: f.who }), ...(f.area && { area: f.area }), range: f.range, page: String(page), ...extra })}`;
   const who = (r: (typeof rows)[number]) => r.actorName ?? (r.actorRole === "SEEKER" ? t.student : t.system);
   const roleOf = (r: (typeof rows)[number]) => (r.actorRole && r.actorRole !== "SEEKER" ? shell.roles[r.actorRole as "ADMIN"] : "—");
@@ -43,10 +43,10 @@ export default async function ActivityPage({ searchParams }: { searchParams: Pro
     <>
       <PageHead icon="clock" title={t.title} subtitle={t.subtitle} />
       <div className="st-cards">
-        <StatCard tone="blue" icon="list" value={c(sql`1=1`)} label={t.cards.week} href="/admin/activity?range=7" link={shell.viewDetails} />
-        <StatCard tone="green" icon="pencil" value={c(inArray(A.area, ["Content", "Urgent help"]))} label={t.cards.content} href="/admin/activity?area=Content" link={shell.viewDetails} />
-        <StatCard tone="amber" icon="userPlus" value={c(inArray(A.action, ["request.assign", "request.reassign"]))} label={t.cards.assigned} href="/admin/activity?area=Requests" link={shell.viewDetails} />
-        <StatCard tone="lavender" icon="lock" value={c(eq(A.action, "student.block"))} label={t.cards.blocked} href="/admin/activity?area=Students" link={shell.viewDetails} />
+        <StatCard tone="blue" icon="list" value={await c(sql`1=1`)} label={t.cards.week} href="/admin/activity?range=7" link={shell.viewDetails} />
+        <StatCard tone="green" icon="pencil" value={await c(inArray(A.area, ["Content", "Urgent help"]))} label={t.cards.content} href="/admin/activity?area=Content" link={shell.viewDetails} />
+        <StatCard tone="amber" icon="userPlus" value={await c(inArray(A.action, ["request.assign", "request.reassign"]))} label={t.cards.assigned} href="/admin/activity?area=Requests" link={shell.viewDetails} />
+        <StatCard tone="lavender" icon="lock" value={await c(eq(A.action, "student.block"))} label={t.cards.blocked} href="/admin/activity?area=Students" link={shell.viewDetails} />
       </div>
 
       <form className="st-filters" action="/admin/activity">

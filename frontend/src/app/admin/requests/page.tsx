@@ -48,16 +48,16 @@ export default async function RequestsPage({ searchParams }: { searchParams: Pro
     if (range !== "all") where.push(gte(R.createdAt, new Date(nowMs() - Number(range) * 24 * 60 * 60 * 1000)));
   }
   const cond = where.length ? and(...where) : undefined;
-  const total = db.select({ n: sql<number>`count(*)` }).from(R).where(cond).get()?.n ?? 0;
+  const total = (await db.select({ n: sql<number>`count(*)` }).from(R).where(cond).get())?.n ?? 0;
   const pages = Math.max(1, Math.ceil(total / PER_PAGE));
-  const rows = db.select().from(R).where(cond).orderBy(desc(R.createdAt)).limit(PER_PAGE).offset((Math.min(page, pages) - 1) * PER_PAGE).all();
+  const rows = (await db.select().from(R).where(cond).orderBy(desc(R.createdAt)).limit(PER_PAGE).offset((Math.min(page, pages) - 1) * PER_PAGE).all());
 
-  const names = staffNames();
-  const openBy = openCountsByHelper();
-  const helpers = db.select().from(schema.users).where(eq(schema.users.role, "HELPER")).all();
+  const names = await staffNames();
+  const openBy = await openCountsByHelper();
+  const helpers = (await db.select().from(schema.users).where(eq(schema.users.role, "HELPER")).all());
   const onDuty = helpers.filter((h) => h.availability === "ON_DUTY").sort((a, b) => (openBy.get(a.id) ?? 0) - (openBy.get(b.id) ?? 0));
   const assignId = one("assign");
-  const assigning = assignId ? db.select().from(R).where(eq(R.id, assignId)).get() : undefined;
+  const assigning = assignId ? (await db.select().from(R).where(eq(R.id, assignId)).get()) : undefined;
   const activity = await recentActivity(["Requests"], 4);
 
   const qs = (p: Record<string, string>) => {
@@ -74,10 +74,10 @@ export default async function RequestsPage({ searchParams }: { searchParams: Pro
       <Flash text={one("err")} kind="error" />
 
       <div className="st-cards">
-        <StatCard tone="blue" icon="file" value={count(ACTIVE)} label={t.cards.open} href="/admin/requests?status=active&range=all" link={shell.viewAll} />
-        <StatCard tone="amber" icon="clock" value={count(waitingWhere())} label={t.cards.waiting} href="/admin/requests?status=waiting&range=all" link={shell.viewAll} />
-        <StatCard tone="green" icon="check" value={count(inArray(R.status, ["ASSIGNED", "IN_PROGRESS"]))} label={t.cards.assigned} href="/admin/requests?status=ASSIGNED&range=all" link={shell.viewAll} />
-        <StatCard tone="lavender" icon="checkCircle" value={count(and(eq(R.status, "CLOSED"), gte(R.closedAt, startOfMonth())))} label={t.cards.closed} href="/admin/requests?status=CLOSED&range=30" link={shell.viewDetails} />
+        <StatCard tone="blue" icon="file" value={await count(ACTIVE)} label={t.cards.open} href="/admin/requests?status=active&range=all" link={shell.viewAll} />
+        <StatCard tone="amber" icon="clock" value={await count(waitingWhere())} label={t.cards.waiting} href="/admin/requests?status=waiting&range=all" link={shell.viewAll} />
+        <StatCard tone="green" icon="check" value={await count(inArray(R.status, ["ASSIGNED", "IN_PROGRESS"]))} label={t.cards.assigned} href="/admin/requests?status=ASSIGNED&range=all" link={shell.viewAll} />
+        <StatCard tone="lavender" icon="checkCircle" value={await count(and(eq(R.status, "CLOSED"), gte(R.closedAt, startOfMonth())))} label={t.cards.closed} href="/admin/requests?status=CLOSED&range=30" link={shell.viewDetails} />
       </div>
 
       <div className="st-grid st-grid-main">

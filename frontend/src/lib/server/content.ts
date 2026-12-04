@@ -28,16 +28,16 @@ export async function getPublicContent<K extends SeedKey>(key: K): Promise<Conte
 
 export const PUBLIC_TAG = "public-content";
 
-function readKey<K extends SeedKey>(key: K): Content<K> {
+async function readKey<K extends SeedKey>(key: K): Promise<Content<K>> {
   try {
-    const row = db.select().from(schema.siteContent).where(eq(schema.siteContent.key, key)).get();
+    const row = (await db.select().from(schema.siteContent).where(eq(schema.siteContent.key, key)).get());
     return (row?.data ?? SEED[key]) as Content<K>;
   } catch {
     return SEED[key]; // database not set up yet (for example during the very first build)
   }
 }
 
-export function contentUpdatedAt(): Record<string, Date> {
-  const rows = db.select({ key: schema.siteContent.key, updatedAt: schema.siteContent.updatedAt }).from(schema.siteContent).all();
+export async function contentUpdatedAt(): Promise<Record<string, Date>> {
+  const rows = (await db.select({ key: schema.siteContent.key, updatedAt: schema.siteContent.updatedAt }).from(schema.siteContent).all());
   return Object.fromEntries(rows.map((r) => [r.key, r.updatedAt]));
 }

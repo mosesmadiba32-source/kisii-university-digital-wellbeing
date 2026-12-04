@@ -9,7 +9,7 @@ import { db, schema } from "@/db";
 import { audit, requireRole } from "@/lib/server/session";
 import { getContent, PUBLIC_TAG, SEED, type SeedKey } from "@/lib/server/content";
 import { notify, notifyText, refOf } from "@/lib/server/requests";
-import { saveImage, type UploadResult } from "@/lib/server/media";
+import { isOwnImageUrl, saveImage, type UploadResult } from "@/lib/server/media";
 import { mainAdminEmails } from "@/lib/server/users";
 import { mailEnabled, sendMail } from "@/lib/server/mail";
 import { sameShape } from "@/lib/content-shape";
@@ -21,8 +21,8 @@ const str = (form: FormData, k: string) => String(form.get(k) ?? "").trim();
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PUBLIC_KEYS = new Set(["urgent.support", "site.landing", "site.modals", "app.settings"]);
 
-function saveKey(key: string, data: unknown) {
-  db.insert(schema.siteContent).values({ key, data }).onConflictDoUpdate({ target: schema.siteContent.key, set: { data, updatedAt: new Date() } }).run();
+async function saveKey(key: string, data: unknown) {
+  (await db.insert(schema.siteContent).values({ key, data }).onConflictDoUpdate({ target: schema.siteContent.key, set: { data, updatedAt: new Date() } }).run());
   if (PUBLIC_KEYS.has(key)) updateTag(PUBLIC_TAG); // landing page, popups and Need help now refresh at once
 }
 
@@ -34,23 +34,23 @@ export async function assignRequest(form: FormData) {
   const id = str(form, "requestId");
   const helperId = str(form, "helperId");
   const back = str(form, "back") || "/admin/requests";
-  const r = db.select().from(schema.supportRequests).where(eq(schema.supportRequests.id, id)).get();
+  const r = (await db.select().from(schema.supportRequests).where(eq(schema.supportRequests.id, id)).get());
   if (!r) redirect(`${back}${back.includes("?") ? "&" : "?"}err=${encodeURIComponent(t.errors.missing)}`);
   if (r.status === "CLOSED" || r.status === "CANCELLED") redirect(`/admin/requests?err=${encodeURIComponent(t.errors.closed)}`);
-  const helper = db.select().from(schema.users).where(and(eq(schema.users.id, helperId), eq(schema.users.role, "HELPER"))).get();
+  const helper = (await db.select().from(schema.users).where(and(eq(schema.users.id, helperId), eq(schema.users.role, "HELPER"))).get());
   if (!helper) redirect(`/admin/requests?assign=${id}&err=${encodeURIComponent(t.errors.helper)}`);
   if (helper.id === r.helperId) redirect("/admin/requests?ok=assigned");
 
   const previous = r.helperId;
-  db.update(schema.supportRequests)
+  (await db.update(schema.supportRequests)
     .set({ helperId: helper.id, status: "ASSIGNED", assignedAt: new Date(), firstReplyAt: null, updatedAt: new Date() })
-    .where(eq(schema.supportRequests.id, id)).run();
+    .where(eq(schema.supportRequests.id, id)).run());
   const ref = await refOf(r);
-  const before = previous ? db.select({ n: schema.users.displayName }).from(schema.users).where(eq(schema.users.id, previous)).get()?.n ?? "—" : "—";
-  audit(me.id, previous ? "request.reassign" : "request.assign", id, { area: "Requests", label: `${ref} → ${helper.displayName}`, before, after: helper.displayName });
-  notify([helper.id], await notifyText("helperAssigned", { ref }), await notifyText("helperAssignedBody"), `/helper/requests/${id}`);
-  if (previous) notify([previous], await notifyText("helperUnassigned", { ref }), "", "/helper/requests");
-  notify([r.userId], await notifyText("studentAssigned"), await notifyText("studentAssignedBody", { name: helper.displayName ?? "", ref }), `/my-requests/${id}`);
+  const before = previous ? (await db.select({ n: schema.users.displayName }).from(schema.users).where(eq(schema.users.id, previous)).get())?.n ?? "—" : "—";
+  await audit(me.id, previous ? "request.reassign" : "request.assign", id, { area: "Requests", label: `${ref} → ${helper.displayName}`, before, after: helper.displayName });
+  await notify([helper.id], await notifyText("helperAssigned", { ref }), await notifyText("helperAssignedBody"), `/helper/requests/${id}`);
+  if (previous) await notify([previous], await notifyText("helperUnassigned", { ref }), "", "/helper/requests");
+  await notify([r.userId], await notifyText("studentAssigned"), await notifyText("studentAssignedBody", { name: helper.displayName ?? "", ref }), `/my-requests/${id}`);
   revalidatePath("/admin", "layout");
   redirect("/admin/requests?ok=assigned");
 }
@@ -67,14 +67,14 @@ export async function inviteStaff(form: FormData) {
   const kind = str(form, "kind"); // ADMIN | COUNSELLOR | PEER
   if (name.length < 2 || name.length > 60) redirect(`${back}${sep}invite=1&err=${encodeURIComponent(t.errors.name)}`);
   if (!EMAIL.test(email) || email.length > 200) redirect(`${back}${sep}invite=1&err=${encodeURIComponent(t.errors.email)}`);
-  const taken = db.select({ id: schema.users.id }).from(schema.users).where(and(eq(schema.users.staffEmail, email), ne(schema.users.role, "SEEKER"))).get();
+  const taken = (await db.select({ id: schema.users.id }).from(schema.users).where(and(eq(schema.users.staffEmail, email), ne(schema.users.role, "SEEKER"))).get());
   if (taken || mainAdminEmails().includes(email)) redirect(`${back}${sep}invite=1&err=${encodeURIComponent(t.errors.exists)}`);
   const role = kind === "ADMIN" ? "ADMIN" : "HELPER";
   const helperType = kind === "PEER" ? "PEER" : kind === "COUNSELLOR" ? "COUNSELLOR" : null;
   const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
-  db.insert(schema.staffInvites).values({ email, role, helperType, displayName: name, invitedBy: me.id, expiresAt })
-    .onConflictDoUpdate({ target: schema.staffInvites.email, set: { role, helperType, displayName: name, invitedBy: me.id, expiresAt, acceptedAt: null } }).run();
-  audit(me.id, "staff.invite", email, { area: "Helpers", label: `${name} (${kind === "ADMIN" ? "Admin" : kind === "PEER" ? "Peer Counsellor" : "Counsellor"})` });
+  (await db.insert(schema.staffInvites).values({ email, role, helperType, displayName: name, invitedBy: me.id, expiresAt })
+    .onConflictDoUpdate({ target: schema.staffInvites.email, set: { role, helperType, displayName: name, invitedBy: me.id, expiresAt, acceptedAt: null } }).run());
+  await audit(me.id, "staff.invite", email, { area: "Helpers", label: `${name} (${kind === "ADMIN" ? "Admin" : kind === "PEER" ? "Peer Counsellor" : "Counsellor"})` });
   revalidatePath("/admin", "layout");
   redirect(`${back}${sep}ok=invited`);
 }
@@ -82,10 +82,10 @@ export async function inviteStaff(form: FormData) {
 export async function cancelInvite(form: FormData) {
   const me = await admin("/admin/helpers");
   const email = str(form, "email");
-  const inv = db.select().from(schema.staffInvites).where(eq(schema.staffInvites.email, email)).get();
+  const inv = (await db.select().from(schema.staffInvites).where(eq(schema.staffInvites.email, email)).get());
   if (inv) {
-    db.delete(schema.staffInvites).where(eq(schema.staffInvites.email, email)).run();
-    audit(me.id, "staff.invite.cancel", email, { area: "Helpers", label: inv.displayName });
+    (await db.delete(schema.staffInvites).where(eq(schema.staffInvites.email, email)).run());
+    await audit(me.id, "staff.invite.cancel", email, { area: "Helpers", label: inv.displayName });
   }
   revalidatePath("/admin", "layout");
   redirect(str(form, "back") === "settings" ? "/admin/settings?tab=roles" : "/admin/helpers");
@@ -96,21 +96,21 @@ export async function changeStaffRole(form: FormData) {
   const id = str(form, "userId");
   const kind = str(form, "kind");
   const back = str(form, "back") === "settings" ? "/admin/settings?tab=roles" : `/admin/helpers?view=${id}`;
-  const u = db.select().from(schema.users).where(eq(schema.users.id, id)).get();
+  const u = (await db.select().from(schema.users).where(eq(schema.users.id, id)).get());
   if (!u || u.role === "SEEKER" || !["ADMIN", "COUNSELLOR", "PEER"].includes(kind)) redirect(back);
   if (u.staffEmail && mainAdminEmails().includes(u.staffEmail)) redirect(back); // main admins keep their role
   const shell = await getContent("admin.shell");
   const label = (role: string, type: string | null) => (role === "ADMIN" ? shell.roles.ADMIN : shell.helperTypes[(type ?? "COUNSELLOR") as "COUNSELLOR"]);
   if (kind === "ADMIN" && u.role === "HELPER") {
-    const open = db.select({ n: sql<number>`count(*)` }).from(schema.supportRequests)
-      .where(and(eq(schema.supportRequests.helperId, id), inArray(schema.supportRequests.status, ["ASSIGNED", "IN_PROGRESS"]))).get()?.n ?? 0;
+    const open = (await db.select({ n: sql<number>`count(*)` }).from(schema.supportRequests)
+      .where(and(eq(schema.supportRequests.helperId, id), inArray(schema.supportRequests.status, ["ASSIGNED", "IN_PROGRESS"]))).get())?.n ?? 0;
     const t = await getContent("admin.helpers");
     if (open > 0) redirect(`${back}${back.includes("?") ? "&" : "?"}err=${encodeURIComponent(fill(t.removeBlocked, { n: open }))}`);
   }
   const role = kind === "ADMIN" ? "ADMIN" : "HELPER";
   const helperType = kind === "ADMIN" ? null : (kind as "COUNSELLOR" | "PEER");
-  db.update(schema.users).set({ role, helperType, availability: role === "ADMIN" ? "OFFLINE" : u.availability }).where(eq(schema.users.id, id)).run();
-  audit(me.id, "staff.role", id, { area: "Helpers", label: u.displayName ?? "", before: label(u.role, u.helperType), after: label(role, helperType) });
+  (await db.update(schema.users).set({ role, helperType, availability: role === "ADMIN" ? "OFFLINE" : u.availability }).where(eq(schema.users.id, id)).run());
+  await audit(me.id, "staff.role", id, { area: "Helpers", label: u.displayName ?? "", before: label(u.role, u.helperType), after: label(role, helperType) });
   revalidatePath("/admin", "layout");
   redirect(`${back}${back.includes("?") ? "&" : "?"}ok=saved`);
 }
@@ -120,16 +120,16 @@ export async function removeStaff(form: FormData) {
   const id = str(form, "userId");
   const back = str(form, "back") === "settings" ? "/admin/settings?tab=roles" : "/admin/helpers";
   const sep = back.includes("?") ? "&" : "?";
-  const u = db.select().from(schema.users).where(eq(schema.users.id, id)).get();
+  const u = (await db.select().from(schema.users).where(eq(schema.users.id, id)).get());
   if (!u || u.role === "SEEKER" || u.id === me.id || (u.staffEmail && mainAdminEmails().includes(u.staffEmail))) redirect(back);
-  const open = db.select({ n: sql<number>`count(*)` }).from(schema.supportRequests)
-    .where(and(eq(schema.supportRequests.helperId, id), inArray(schema.supportRequests.status, ["ASSIGNED", "IN_PROGRESS"]))).get()?.n ?? 0;
+  const open = (await db.select({ n: sql<number>`count(*)` }).from(schema.supportRequests)
+    .where(and(eq(schema.supportRequests.helperId, id), inArray(schema.supportRequests.status, ["ASSIGNED", "IN_PROGRESS"]))).get())?.n ?? 0;
   const t = await getContent("admin.helpers");
   if (open > 0) redirect(`${back}${sep}view=${id}&err=${encodeURIComponent(fill(t.removeBlocked, { n: open }))}`);
-  db.update(schema.users).set({ role: "SEEKER", helperType: null, availability: "OFFLINE", staffEmail: null, displayName: null, photoUrl: null }).where(eq(schema.users.id, id)).run();
-  db.delete(schema.sessions).where(eq(schema.sessions.userId, id)).run(); // signed out everywhere at once
-  if (u.staffEmail) db.delete(schema.staffInvites).where(eq(schema.staffInvites.email, u.staffEmail)).run();
-  audit(me.id, "staff.remove", id, { area: "Helpers", label: u.displayName ?? "" });
+  (await db.update(schema.users).set({ role: "SEEKER", helperType: null, availability: "OFFLINE", staffEmail: null, displayName: null, photoUrl: null }).where(eq(schema.users.id, id)).run());
+  (await db.delete(schema.sessions).where(eq(schema.sessions.userId, id)).run()); // signed out everywhere at once
+  if (u.staffEmail) (await db.delete(schema.staffInvites).where(eq(schema.staffInvites.email, u.staffEmail)).run());
+  await audit(me.id, "staff.remove", id, { area: "Helpers", label: u.displayName ?? "" });
   revalidatePath("/admin", "layout");
   redirect(`${back}${sep}ok=removed`);
 }
@@ -143,10 +143,10 @@ export async function blockStudent(form: FormData) {
   const reason = str(form, "reason");
   const code = str(form, "code");
   if (reason.length < 3 || reason.length > 120) redirect(`/admin/students?code=${code}&err=${encodeURIComponent(t.errors.reason)}`);
-  const u = db.select().from(schema.users).where(and(eq(schema.users.id, id), eq(schema.users.role, "SEEKER"))).get();
+  const u = (await db.select().from(schema.users).where(and(eq(schema.users.id, id), eq(schema.users.role, "SEEKER"))).get());
   if (!u) redirect("/admin/students");
-  db.update(schema.users).set({ blockedAt: new Date(), blockedReason: reason }).where(eq(schema.users.id, id)).run();
-  audit(me.id, "student.block", id, { area: "Students", label: `${code} (${reason})` });
+  (await db.update(schema.users).set({ blockedAt: new Date(), blockedReason: reason }).where(eq(schema.users.id, id)).run());
+  await audit(me.id, "student.block", id, { area: "Students", label: `${code} (${reason})` });
   revalidatePath("/admin/students");
   redirect(`/admin/students?code=${code}&ok=blocked`);
 }
@@ -155,8 +155,8 @@ export async function unblockStudent(form: FormData) {
   const me = await admin("/admin/students");
   const id = str(form, "userId");
   const code = str(form, "code");
-  db.update(schema.users).set({ blockedAt: null, blockedReason: null }).where(and(eq(schema.users.id, id), eq(schema.users.role, "SEEKER"))).run();
-  audit(me.id, "student.unblock", id, { area: "Students", label: code });
+  (await db.update(schema.users).set({ blockedAt: null, blockedReason: null }).where(and(eq(schema.users.id, id), eq(schema.users.role, "SEEKER"))).run());
+  await audit(me.id, "student.unblock", id, { area: "Students", label: code });
   revalidatePath("/admin/students");
   redirect(`/admin/students?code=${code}&ok=unblocked`);
 }
@@ -168,9 +168,9 @@ export async function sendNoticeToAll(form: FormData) {
   const title = str(form, "title");
   const body = str(form, "body");
   if (title.length < 2 || title.length > 80 || body.length < 2 || body.length > 500) redirect(`/admin/students?notice=1&err=${encodeURIComponent(t.errors.notice)}`);
-  const ids = db.select({ id: schema.users.id }).from(schema.users).where(eq(schema.users.role, "SEEKER")).all().map((u) => u.id);
-  for (let i = 0; i < ids.length; i += 500) notify(ids.slice(i, i + 500), title, body, "/home");
-  audit(me.id, "student.notice", undefined, { area: "Students", label: title, after: `${ids.length} students` });
+  const ids = (await db.select({ id: schema.users.id }).from(schema.users).where(eq(schema.users.role, "SEEKER")).all()).map((u) => u.id);
+  for (let i = 0; i < ids.length; i += 500) await notify(ids.slice(i, i + 500), title, body, "/home");
+  await audit(me.id, "student.notice", undefined, { area: "Students", label: title, after: `${ids.length} students` });
   redirect(`/admin/students?ok=notice&n=${ids.length}`);
 }
 
@@ -179,8 +179,8 @@ export async function sendNoticeToAll(form: FormData) {
 export async function removeSubscriber(form: FormData) {
   const me = await admin("/admin/subscribers");
   const email = str(form, "email");
-  if (db.delete(schema.subscribers).where(eq(schema.subscribers.email, email)).run().changes > 0) {
-    audit(me.id, "subscriber.remove", undefined, { area: "Subscribers", label: email.replace(/^(.).*(@.*)$/, "$1***$2") });
+  if ((await db.delete(schema.subscribers).where(eq(schema.subscribers.email, email)).run()).rowsAffected > 0) {
+    await audit(me.id, "subscriber.remove", undefined, { area: "Subscribers", label: email.replace(/^(.).*(@.*)$/, "$1***$2") });
   }
   revalidatePath("/admin/subscribers");
   redirect("/admin/subscribers?ok=removed");
@@ -193,7 +193,7 @@ export async function sendSubscriberUpdate(form: FormData) {
   const message = str(form, "message");
   if (!mailEnabled()) redirect(`/admin/subscribers?err=${encodeURIComponent(t.mailOff)}`);
   if (subject.length < 2 || subject.length > 120 || message.length < 2 || message.length > 5000) redirect(`/admin/subscribers?err=${encodeURIComponent(t.errors.fields)}`);
-  const list = db.select().from(schema.subscribers).where(eq(schema.subscribers.status, "SUBSCRIBED")).all();
+  const list = (await db.select().from(schema.subscribers).where(eq(schema.subscribers.status, "SUBSCRIBED")).all());
   const base = (process.env.APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
   let sent = 0;
   for (const s of list) {
@@ -205,7 +205,7 @@ export async function sendSubscriberUpdate(form: FormData) {
     }
   }
   if (sent === 0 && list.length > 0) redirect(`/admin/subscribers?err=${encodeURIComponent(t.errors.send)}`);
-  audit(me.id, "subscriber.send", undefined, { area: "Subscribers", label: subject, after: `${sent} of ${list.length} sent` });
+  await audit(me.id, "subscriber.send", undefined, { area: "Subscribers", label: subject, after: `${sent} of ${list.length} sent` });
   redirect(`/admin/subscribers?ok=sent&n=${sent}`);
 }
 
@@ -246,10 +246,10 @@ export async function saveContent(key: string, json: string): Promise<SaveState>
   }
   if (!sameShape(SEED[key as SeedKey] as never, value)) return { error: t.errors.shape };
   const before = await getContent(key as SeedKey);
-  saveKey(key, value);
+  await saveKey(key, value);
   const d = diffSummary(before, value);
   const sections = t.sections as Record<string, { name: string }>;
-  audit(me.id, "content.edit", key, { area: "Content", label: sections[key]?.name ?? key, before: d.b.join(" | ") || null, after: d.a.join(" | ") || null });
+  await audit(me.id, "content.edit", key, { area: "Content", label: sections[key]?.name ?? key, before: d.b.join(" | ") || null, after: d.a.join(" | ") || null });
   revalidatePath("/", "layout");
   return { ok: true, savedAt: Date.now() };
 }
@@ -257,7 +257,7 @@ export async function saveContent(key: string, json: string): Promise<SaveState>
 export async function uploadImage(form: FormData): Promise<UploadResult> {
   const me = await requireRole("ADMIN", "/admin");
   const r = await saveImage(form.get("file"));
-  if (r.ok) audit(me.id, "media.upload", undefined, { area: "Content", label: r.url });
+  if (r.ok) await audit(me.id, "media.upload", undefined, { area: "Content", label: r.url });
   return r;
 }
 
@@ -267,9 +267,9 @@ async function urgentData(): Promise<UrgentSupportData> {
   return structuredClone((await getContent("urgent.support")) as UrgentSupportData);
 }
 
-function saveUrgent(data: UrgentSupportData) {
+async function saveUrgent(data: UrgentSupportData) {
   data.contacts.sort((a, b) => a.sortOrder - b.sortOrder).forEach((c, i) => (c.sortOrder = i + 1));
-  saveKey("urgent.support", data);
+  await saveKey("urgent.support", data);
   revalidatePath("/admin/urgent-help");
   revalidatePath("/", "layout");
 }
@@ -306,9 +306,9 @@ export async function saveContact(form: FormData) {
   const next = existing ? data.contacts.map((x) => (x.id === c.id ? c : x)) : [...data.contacts, c];
   if (shownCount(next) === 0) redirect(`${back}&err=${encodeURIComponent(t.keepOne)}`);
   data.contacts = next;
-  saveUrgent(data);
+  await saveUrgent(data);
   const one = (x?: HelpContact) => (x ? `${x.title.replace(/\n/g, " ")}: ${x.actionType === "CALL" ? x.phone : x.href}${x.isVisible ? "" : " (hidden)"}` : null);
-  audit(me.id, existing ? "urgent.edit" : "urgent.add", c.id, { area: "Urgent help", label: c.title.replace(/\n/g, " "), before: one(existing), after: one(c) });
+  await audit(me.id, existing ? "urgent.edit" : "urgent.add", c.id, { area: "Urgent help", label: c.title.replace(/\n/g, " "), before: one(existing), after: one(c) });
   redirect("/admin/urgent-help?ok=saved");
 }
 
@@ -321,8 +321,8 @@ export async function deleteContact(form: FormData) {
   const next = data.contacts.filter((x) => x.id !== c.id);
   if (shownCount(next) === 0) redirect(`/admin/urgent-help?err=${encodeURIComponent(t.keepOne)}`);
   data.contacts = next;
-  saveUrgent(data);
-  audit(me.id, "urgent.delete", c.id, { area: "Urgent help", label: c.title.replace(/\n/g, " "), before: c.actionType === "CALL" ? c.phone : c.href });
+  await saveUrgent(data);
+  await audit(me.id, "urgent.delete", c.id, { area: "Urgent help", label: c.title.replace(/\n/g, " "), before: c.actionType === "CALL" ? c.phone : c.href });
   redirect("/admin/urgent-help?ok=deleted");
 }
 
@@ -332,8 +332,8 @@ export async function markContactChecked(form: FormData) {
   const c = data.contacts.find((x) => x.id === str(form, "id"));
   if (!c) redirect("/admin/urgent-help");
   c.lastVerifiedAt = new Date().toISOString();
-  saveUrgent(data);
-  audit(me.id, "urgent.check", c.id, { area: "Urgent help", label: c.title.replace(/\n/g, " ") });
+  await saveUrgent(data);
+  await audit(me.id, "urgent.check", c.id, { area: "Urgent help", label: c.title.replace(/\n/g, " ") });
   redirect("/admin/urgent-help?ok=checked");
 }
 
@@ -346,8 +346,8 @@ export async function toggleContact(form: FormData) {
   c.isVisible = !c.isVisible;
   if (c.isVisible && hiddenReason(c) !== null) redirect(`/admin/urgent-help?edit=${c.id}&err=${encodeURIComponent(t.errors.invalid)}`);
   if (shownCount(data.contacts) === 0) redirect(`/admin/urgent-help?err=${encodeURIComponent(t.keepOne)}`);
-  saveUrgent(data);
-  audit(me.id, "urgent.toggle", c.id, { area: "Urgent help", label: c.title.replace(/\n/g, " "), before: c.isVisible ? "Hidden" : "Shown", after: c.isVisible ? "Shown" : "Hidden" });
+  await saveUrgent(data);
+  await audit(me.id, "urgent.toggle", c.id, { area: "Urgent help", label: c.title.replace(/\n/g, " "), before: c.isVisible ? "Hidden" : "Shown", after: c.isVisible ? "Shown" : "Hidden" });
   redirect("/admin/urgent-help?ok=saved");
 }
 
@@ -361,8 +361,8 @@ export async function moveContact(form: FormData) {
   [list[i], list[j]] = [list[j], list[i]];
   list.forEach((c, k) => (c.sortOrder = k + 1));
   data.contacts = list;
-  saveUrgent(data);
-  audit(me.id, "urgent.order", list[j].id, { area: "Urgent help", label: list[j].title.replace(/\n/g, " ") });
+  await saveUrgent(data);
+  await audit(me.id, "urgent.order", list[j].id, { area: "Urgent help", label: list[j].title.replace(/\n/g, " ") });
   redirect("/admin/urgent-help");
 }
 
@@ -379,8 +379,8 @@ export async function saveUrgentPanelText(json: string): Promise<SaveState> {
   const data = await urgentData();
   const d = diffSummary(data.settings, settings);
   data.settings = settings;
-  saveUrgent(data);
-  audit(me.id, "urgent.edit", "settings", { area: "Urgent help", label: "Panel text", before: d.b.join(" | ") || null, after: d.a.join(" | ") || null });
+  await saveUrgent(data);
+  await audit(me.id, "urgent.edit", "settings", { area: "Urgent help", label: "Panel text", before: d.b.join(" | ") || null, after: d.a.join(" | ") || null });
   return { ok: true, savedAt: Date.now() };
 }
 
@@ -398,7 +398,7 @@ export async function saveSettings(form: FormData) {
     next.tagline = str(form, "tagline");
     next.supportEmail = str(form, "supportEmail");
     const crest = str(form, "crest");
-    if (crest.startsWith("/media/") || crest.startsWith("/brand/")) next.crest = crest;
+    if (isOwnImageUrl(crest) || crest.startsWith("/brand/")) next.crest = crest;
     if (next.platformName.length < 3 || next.platformName.length > 80 || next.tagline.length < 2 || next.tagline.length > 40 || !EMAIL.test(next.supportEmail)) {
       redirect(`/admin/settings?tab=general&err=${encodeURIComponent(t.errors.fields)}`);
     }
@@ -414,8 +414,8 @@ export async function saveSettings(form: FormData) {
   } else redirect("/admin/settings");
   const d = diffSummary(current, next);
   if (d.a.length === 0) redirect(`/admin/settings?tab=${tab}`);
-  saveKey("app.settings", next);
-  audit(me.id, "settings.edit", tab, { area: "Settings", label: t.tabs[tab as keyof typeof t.tabs], before: d.b.join(" | "), after: d.a.join(" | ") });
+  await saveKey("app.settings", next);
+  await audit(me.id, "settings.edit", tab, { area: "Settings", label: t.tabs[tab as keyof typeof t.tabs], before: d.b.join(" | "), after: d.a.join(" | ") });
   revalidatePath("/", "layout");
   redirect(`/admin/settings?tab=${tab}&ok=saved`);
 }

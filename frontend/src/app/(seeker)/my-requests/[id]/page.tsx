@@ -20,11 +20,11 @@ export const metadata: Metadata = { title: "My Request | Kisii University Digita
 export default async function RequestThreadPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const user = await requireUser(`/my-requests/${id}`);
-  const r = db.select().from(schema.supportRequests).where(and(eq(schema.supportRequests.id, id), eq(schema.supportRequests.userId, user.id))).get();
+  const r = (await db.select().from(schema.supportRequests).where(and(eq(schema.supportRequests.id, id), eq(schema.supportRequests.userId, user.id))).get());
   if (!r) notFound(); // also hides other students' requests
   const [t, req, book, footer] = await Promise.all([getContent("seeker.thread"), getContent("seeker.requests"), getContent("seeker.book"), getContent("seeker.footer")]);
-  const helper = r.helperId ? db.select({ name: schema.users.displayName, photo: schema.users.photoUrl }).from(schema.users).where(eq(schema.users.id, r.helperId)).get() : undefined;
-  const { first, messages } = readConversation(r);
+  const helper = r.helperId ? (await db.select({ name: schema.users.displayName, photo: schema.users.photoUrl }).from(schema.users).where(eq(schema.users.id, r.helperId)).get()) : undefined;
+  const { first, messages } = await readConversation(r);
   const ref = await refOf(r);
   const open = r.status !== "CLOSED" && r.status !== "CANCELLED";
 

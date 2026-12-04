@@ -17,9 +17,9 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const q = (typeof sp.q === "string" ? sp.q : "").trim().slice(0, 80);
   const [t, shell, content, book] = await Promise.all([getContent("admin.search"), getContent("admin.shell"), getContent("admin.content"), getContent("seeker.book")]);
   const num = Number(q.replace(/.*-/, ""));
-  const requests = Number.isInteger(num) && num > 0 ? db.select().from(schema.supportRequests).where(eq(schema.supportRequests.refNo, num)).all() : [];
+  const requests = Number.isInteger(num) && num > 0 ? (await db.select().from(schema.supportRequests).where(eq(schema.supportRequests.refNo, num)).all()) : [];
   const term = q.toLowerCase().replace(/[%_]/g, "");
-  const helpers = term.length >= 2 ? db.select().from(schema.users).where(and(eq(schema.users.role, "HELPER"), like(schema.users.displayName, `%${term}%`))).all() : [];
+  const helpers = term.length >= 2 ? (await db.select().from(schema.users).where(and(eq(schema.users.role, "HELPER"), like(schema.users.displayName, `%${term}%`))).all()) : [];
   const sections = term.length >= 2 ? Object.entries(content.sections as Record<string, { name: string }>).filter(([, v]) => v.name.toLowerCase().includes(term)) : [];
   const nothing = requests.length + helpers.length + sections.length === 0;
   return (

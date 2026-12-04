@@ -17,7 +17,7 @@ export default async function HelperProfilePage({ searchParams }: { searchParams
   const me = await requireRole("HELPER", "/helper/profile");
   const sp = await searchParams;
   const [t, shell, content, dash] = await Promise.all([getContent("helper.profile"), getContent("admin.shell"), getContent("admin.content"), getContent("helper.dashboard")]);
-  const self = db.select().from(schema.users).where(eq(schema.users.id, me.id)).get()!;
+  const self = (await db.select().from(schema.users).where(eq(schema.users.id, me.id)).get())!;
   return (
     <>
       <PageHead icon="user" title={t.title} subtitle={t.subtitle} />

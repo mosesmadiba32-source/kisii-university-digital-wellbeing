@@ -27,16 +27,16 @@ export default async function HelpersPage({ searchParams }: { searchParams: Prom
   const sp = await searchParams;
   const one = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string) : "");
   const [t, shell] = await Promise.all([getContent("admin.helpers"), getContent("admin.shell")]);
-  const helpers = db.select().from(schema.users).where(eq(schema.users.role, "HELPER")).orderBy(schema.users.displayName).all();
-  const openBy = openCountsByHelper();
+  const helpers = (await db.select().from(schema.users).where(eq(schema.users.role, "HELPER")).orderBy(schema.users.displayName).all());
+  const openBy = await openCountsByHelper();
   const onDuty = helpers.filter((h) => h.availability === "ON_DUTY").length;
   const onBreak = helpers.filter((h) => h.availability === "ON_BREAK").length;
   const R = schema.supportRequests;
-  const closedMonth = db.select({ n: sql<number>`count(*)` }).from(R).where(and(eq(R.status, "CLOSED"), isNotNull(R.helperId), gte(R.closedAt, startOfMonth()))).get()?.n ?? 0;
+  const closedMonth = (await db.select({ n: sql<number>`count(*)` }).from(R).where(and(eq(R.status, "CLOSED"), isNotNull(R.helperId), gte(R.closedAt, startOfMonth()))).get())?.n ?? 0;
 
   // Response time: from assignment to the helper's first reply, last 90 days.
-  const replied = db.select({ a: R.assignedAt, f: R.firstReplyAt }).from(R)
-    .where(and(isNotNull(R.firstReplyAt), isNotNull(R.assignedAt), gte(R.assignedAt, new Date(nowMs() - 90 * 864e5)))).all();
+  const replied = (await db.select({ a: R.assignedAt, f: R.firstReplyAt }).from(R)
+    .where(and(isNotNull(R.firstReplyAt), isNotNull(R.assignedAt), gte(R.assignedAt, new Date(nowMs() - 90 * 864e5)))).all());
   const hours = replied.map((r) => (r.f!.getTime() - r.a!.getTime()) / 3600e3);
   const fast = hours.filter((h) => h <= 1).length, medium = hours.filter((h) => h > 1 && h <= 6).length, slow = hours.filter((h) => h > 6).length;
   const rate = hours.length ? Math.round(((fast + medium) / hours.length) * 100) : 0;
@@ -45,7 +45,7 @@ export default async function HelpersPage({ searchParams }: { searchParams: Prom
   const pages = Math.max(1, Math.ceil(helpers.length / PER_PAGE));
   const shown = helpers.slice((Math.min(page, pages) - 1) * PER_PAGE, Math.min(page, pages) * PER_PAGE);
   const viewing = helpers.find((h) => h.id === one("view"));
-  const invites = db.select().from(schema.staffInvites).where(and(isNull(schema.staffInvites.acceptedAt), gte(schema.staffInvites.expiresAt, new Date()))).all();
+  const invites = (await db.select().from(schema.staffInvites).where(and(isNull(schema.staffInvites.acceptedAt), gte(schema.staffInvites.expiresAt, new Date()))).all());
   const activity = await recentActivity(["Helpers"], 4);
   const ok = one("ok");
 

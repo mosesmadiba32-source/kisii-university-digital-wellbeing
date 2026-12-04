@@ -22,15 +22,15 @@ const M = schema.requestMessages;
 export default async function HelperDashboard() {
   const me = await requireRole("HELPER", "/helper");
   const [t, shell, book] = await Promise.all([getContent("helper.dashboard"), getContent("admin.shell"), getContent("seeker.book")]);
-  const self = db.select().from(schema.users).where(eq(schema.users.id, me.id)).get()!;
-  const n = (w: ReturnType<typeof and>) => db.select({ n: sql<number>`count(*)` }).from(R).where(w).get()?.n ?? 0;
-  const assigned = n(and(eq(R.helperId, me.id), eq(R.status, "ASSIGNED")));
-  const active = n(and(eq(R.helperId, me.id), eq(R.status, "IN_PROGRESS")));
-  const closed = n(and(eq(R.helperId, me.id), eq(R.status, "CLOSED"), gte(R.closedAt, startOfMonth())));
-  const reply = waitingForReply(me.id);
+  const self = (await db.select().from(schema.users).where(eq(schema.users.id, me.id)).get())!;
+  const n = async (w: ReturnType<typeof and>) => (await db.select({ n: sql<number>`count(*)` }).from(R).where(w).get())?.n ?? 0;
+  const assigned = await n(and(eq(R.helperId, me.id), eq(R.status, "ASSIGNED")));
+  const active = await n(and(eq(R.helperId, me.id), eq(R.status, "IN_PROGRESS")));
+  const closed = await n(and(eq(R.helperId, me.id), eq(R.status, "CLOSED"), gte(R.closedAt, startOfMonth())));
+  const reply = await waitingForReply(me.id);
   const lastMsg = sql<number | null>`(select max(${M.createdAt}) from ${M} where ${M.requestId} = ${R.id})`;
-  const rows = db.select({ r: R, last: lastMsg }).from(R).where(and(eq(R.helperId, me.id), inArray(R.status, ["ASSIGNED", "IN_PROGRESS"]))).orderBy(desc(R.updatedAt)).limit(8).all();
-  const sessions = db.select().from(R).where(and(eq(R.helperId, me.id), isNotNull(R.sessionAt), gte(R.sessionAt, new Date()), inArray(R.status, ["ASSIGNED", "IN_PROGRESS"]))).orderBy(R.sessionAt).limit(5).all();
+  const rows = (await db.select({ r: R, last: lastMsg }).from(R).where(and(eq(R.helperId, me.id), inArray(R.status, ["ASSIGNED", "IN_PROGRESS"]))).orderBy(desc(R.updatedAt)).limit(8).all());
+  const sessions = (await db.select().from(R).where(and(eq(R.helperId, me.id), isNotNull(R.sessionAt), gte(R.sessionAt, new Date()), inArray(R.status, ["ASSIGNED", "IN_PROGRESS"]))).orderBy(R.sessionAt).limit(5).all());
   const urgent = await getUrgentSupport();
   const now = new Date();
 

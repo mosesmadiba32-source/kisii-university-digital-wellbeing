@@ -27,16 +27,16 @@ export default async function SubscribersPage({ searchParams }: { searchParams: 
   const sp = await searchParams;
   const one = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string) : "");
   const [t, shell] = await Promise.all([getContent("admin.subscribers"), getContent("admin.shell")]);
-  const n = (w?: ReturnType<typeof and>) => db.select({ n: sql<number>`count(*)` }).from(S).where(w).get()?.n ?? 0;
+  const n = async (w?: ReturnType<typeof and>) => (await db.select({ n: sql<number>`count(*)` }).from(S).where(w).get())?.n ?? 0;
   const q = one("q").toLowerCase().replace(/[%_]/g, "").slice(0, 80);
   const where = q ? like(S.email, `%${q}%`) : undefined;
-  const total = n(where);
+  const total = await n(where);
   const pages = Math.max(1, Math.ceil(total / PER_PAGE));
   const page = Math.min(Math.max(1, Number(one("page")) || 1), pages);
-  const rows = db.select().from(S).where(where).orderBy(desc(S.createdAt)).limit(PER_PAGE).offset((page - 1) * PER_PAGE).all();
-  const active = n(eq(S.status, "SUBSCRIBED"));
-  const lastSend = readActivity(eq(schema.auditLog.action, "subscriber.send"), 1)[0];
-  const chart = weeklyCounts("subscribers");
+  const rows = (await db.select().from(S).where(where).orderBy(desc(S.createdAt)).limit(PER_PAGE).offset((page - 1) * PER_PAGE).all());
+  const active = await n(eq(S.status, "SUBSCRIBED"));
+  const lastSend = (await readActivity(eq(schema.auditLog.action, "subscriber.send"), 1))[0];
+  const chart = await weeklyCounts("subscribers");
   const activity = await recentActivity(["Subscribers"], 4);
   const mailOn = mailEnabled();
   const okText = one("ok") === "sent" ? fill(t.sent, { n: one("n") }) : one("ok") ? shell.saved : "";
@@ -49,8 +49,8 @@ export default async function SubscribersPage({ searchParams }: { searchParams: 
 
       <div className="st-cards">
         <StatCard tone="blue" icon="mail" value={active} label={t.cards.total} href="/admin/subscribers" link={shell.viewDetails} />
-        <StatCard tone="green" icon="userPlus" value={n(and(gte(S.createdAt, startOfMonth())))} label={t.cards.new} href="/admin/subscribers" link={shell.viewDetails} />
-        <StatCard tone="amber" icon="userMinus" value={n(and(eq(S.status, "UNSUBSCRIBED"), gte(S.unsubscribedAt, startOfMonth())))} label={t.cards.unsub} href="/admin/subscribers" link={shell.viewDetails} />
+        <StatCard tone="green" icon="userPlus" value={await n(and(gte(S.createdAt, startOfMonth())))} label={t.cards.new} href="/admin/subscribers" link={shell.viewDetails} />
+        <StatCard tone="amber" icon="userMinus" value={await n(and(eq(S.status, "UNSUBSCRIBED"), gte(S.unsubscribedAt, startOfMonth())))} label={t.cards.unsub} href="/admin/subscribers" link={shell.viewDetails} />
         <StatCard tone="lavender" icon="send" value={lastSend ? dayShort(lastSend.createdAt) : t.cards.never} label={t.cards.last} href="/admin/activity?area=Subscribers" link={shell.viewDetails} />
       </div>
 

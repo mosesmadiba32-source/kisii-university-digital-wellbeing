@@ -17,9 +17,9 @@ export default async function HelperRequestsPage({ searchParams }: { searchParam
   const tab = sp.tab === "closed" ? "closed" : "active";
   const [t, shell, book] = await Promise.all([getContent("helper.requests"), getContent("admin.shell"), getContent("seeker.book")]);
   const R = schema.supportRequests;
-  const rows = db.select().from(R)
+  const rows = (await db.select().from(R)
     .where(and(eq(R.helperId, me.id), inArray(R.status, tab === "closed" ? ["CLOSED", "CANCELLED"] : ["ASSIGNED", "IN_PROGRESS"])))
-    .orderBy(desc(R.updatedAt)).limit(200).all();
+    .orderBy(desc(R.updatedAt)).limit(200).all());
   return (
     <>
       <PageHead icon="mail" title={t.title} subtitle={t.subtitle} />

@@ -29,9 +29,9 @@ export async function GET(req: NextRequest) {
   if (!claims.sub) return fail("google");
   const email = claims.email && claims.email_verified ? claims.email : null;
 
-  const user = upsertUser("google", claims.sub, email);
+  const user = await upsertUser("google", claims.sub, email);
   const { token, expires } = await createSession(user.id);
-  if (user.role !== "SEEKER") audit(user.id, "auth.signin", user.id, { area: "Sign-in", label: "Signed in with Google" });
+  if (user.role !== "SEEKER") await audit(user.id, "auth.signin", user.id, { area: "Sign-in", label: "Signed in with Google" });
 
   const res = NextResponse.redirect(new URL(safeNext(req.cookies.get(OAUTH_COOKIES.next)?.value, user.role), req.url));
   res.cookies.set(sessionCookie(token, expires));

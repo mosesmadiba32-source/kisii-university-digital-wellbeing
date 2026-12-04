@@ -32,7 +32,7 @@ export default async function UrgentHelpPage({ searchParams }: { searchParams: P
   const needing = contacts.filter((c) => c.isVisible && needsCheck(c, settings.contactCheckDays)).length;
   const checkedDates = contacts.filter((c) => c.lastVerifiedAt).map((c) => new Date(c.lastVerifiedAt!).getTime());
   const oldest = checkedDates.length === contacts.length && checkedDates.length ? dayShort(new Date(Math.min(...checkedDates))) : t.cards.never;
-  const mood = moodWeek();
+  const mood = await moodWeek();
   const activity = await recentActivity(["Urgent help"], 4);
   const editing = one("add") === "1" ? null : contacts.find((c) => c.id === one("edit"));
   const showForm = one("add") === "1" || !!editing;

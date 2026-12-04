@@ -18,10 +18,10 @@ const AREA_ICON: Record<string, { icon: string; tone: string }> = {
 
 export type ActivityRow = typeof schema.auditLog.$inferSelect & { actorName: string | null; actorRole: string | null };
 
-export function readActivity(where: SQL | undefined, limit: number, offset = 0): ActivityRow[] {
-  return db.select({ log: schema.auditLog, actorName: schema.users.displayName, actorRole: schema.users.role })
+export async function readActivity(where: SQL | undefined, limit: number, offset = 0): Promise<ActivityRow[]> {
+  return (await db.select({ log: schema.auditLog, actorName: schema.users.displayName, actorRole: schema.users.role })
     .from(schema.auditLog).leftJoin(schema.users, eq(schema.users.id, schema.auditLog.actorId))
-    .where(where).orderBy(desc(schema.auditLog.createdAt)).limit(limit).offset(offset).all()
+    .where(where).orderBy(desc(schema.auditLog.createdAt)).limit(limit).offset(offset).all())
     .map((r) => ({ ...r.log, actorName: r.actorRole === "SEEKER" ? null : r.actorName, actorRole: r.actorRole }));
 }
 
@@ -40,7 +40,7 @@ export async function activitySentences(rows: ActivityRow[]) {
 /** Last n entries for one or more areas (the "Recent Activity" panels). */
 export async function recentActivity(areas: string[] | null, n = 4) {
   const where = areas ? inArray(schema.auditLog.area, areas) : isNotNull(schema.auditLog.area); // entries from before the admin side have no area
-  return activitySentences(readActivity(where, n));
+  return activitySentences(await readActivity(where, n));
 }
 
 export const ACTIVITY_AREAS = ["Requests", "Helpers", "Content", "Urgent help", "Students", "Subscribers", "Settings", "Sign-in"];

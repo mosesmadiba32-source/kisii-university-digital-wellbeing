@@ -1,6 +1,8 @@
 // src/lib/server/media.ts — photos uploaded from the admin and helper pages.
-// Files are saved in data/uploads (next to the database, so backups include them) and served by /media/<name>.
+// Live (Vercel): saved in the project's Vercel Blob store (public); the address is a https://…blob.vercel-storage.com link.
+// Laptop: saved in data/uploads and served by /media/<name>.
 import "server-only";
+import { put } from "@vercel/blob";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { randomBytes } from "node:crypto";
@@ -16,6 +18,15 @@ function imageType(b: Buffer): "png" | "jpg" | "webp" | null {
   return null;
 }
 
+/** True on Vercel once a Blob store is connected to the project. */
+export const blobEnabled = () => !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
+
+/** A photo address this site created: /media/<name> on the laptop, or a Vercel Blob link live. */
+export function isOwnImageUrl(url: string): boolean {
+  return /^\/media\/[a-z0-9]+-[a-f0-9]{12}\.(png|jpg|webp)$/.test(url)
+    || /^https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/uploads\/[a-z0-9]+-[a-f0-9]{12}\.(png|jpg|webp)$/.test(url);
+}
+
 export type UploadResult = { ok: true; url: string } | { ok: false; error: string };
 
 export async function saveImage(file: unknown): Promise<UploadResult> {
@@ -24,8 +35,12 @@ export async function saveImage(file: unknown): Promise<UploadResult> {
   const bytes = Buffer.from(await file.arrayBuffer());
   const type = imageType(bytes);
   if (!type) return { ok: false, error: "Only PNG, JPG or WebP images are accepted." };
-  mkdirSync(UPLOAD_DIR, { recursive: true });
   const name = `${Date.now().toString(36)}-${randomBytes(6).toString("hex")}.${type}`;
+  if (blobEnabled()) {
+    const blob = await put(`uploads/${name}`, bytes, { access: "public", contentType: type === "jpg" ? "image/jpeg" : `image/${type}`, addRandomSuffix: false });
+    return { ok: true, url: blob.url };
+  }
+  mkdirSync(UPLOAD_DIR, { recursive: true });
   writeFileSync(path.join(UPLOAD_DIR, name), bytes);
   return { ok: true, url: `/media/${name}` };
 }

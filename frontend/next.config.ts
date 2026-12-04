@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   poweredByHeader: false,
+  // Photos uploaded from the admin pages are stored in Vercel Blob when the site runs on Vercel.
+  images: { remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }] },
   // Security headers on every page: no framing by other sites, no MIME guessing, private referrers, no camera/mic/location.
   async headers() {
     return [

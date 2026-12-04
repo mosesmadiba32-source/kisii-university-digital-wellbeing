@@ -1,21 +1,21 @@
 // src/db/index.ts — one shared database connection (server only).
+// Live (Vercel): a Turso database (hosted SQLite) set by TURSO_DATABASE_URL and TURSO_AUTH_TOKEN.
+// Laptop: the local file data/app.db (or DATABASE_FILE) when no Turso address is set.
 import "server-only";
-import Database from "better-sqlite3";
-import { drizzle } from "drizzle-orm/better-sqlite3";
-import path from "node:path";
+import { createClient } from "@libsql/client";
+import { drizzle } from "drizzle-orm/libsql";
 import * as schema from "./schema";
 
-const file = process.env.DATABASE_FILE ?? path.join(process.cwd(), "data", "app.db");
-
-const globalForDb = globalThis as unknown as { __kdwDb?: ReturnType<typeof drizzle<typeof schema>> };
-
-function connect() {
-  const sqlite = new Database(file);
-  sqlite.pragma("journal_mode = WAL");
-  sqlite.pragma("foreign_keys = ON");
-  return drizzle(sqlite, { schema });
+export function databaseUrl(): string {
+  return process.env.TURSO_DATABASE_URL || `file:${process.env.DATABASE_FILE ?? "./data/app.db"}`;
 }
 
+function connect() {
+  const client = createClient({ url: databaseUrl(), authToken: process.env.TURSO_AUTH_TOKEN || undefined });
+  return drizzle(client, { schema });
+}
+
+const globalForDb = globalThis as unknown as { __kdwDb?: ReturnType<typeof connect> };
 export const db = globalForDb.__kdwDb ?? connect();
-if (process.env.NODE_ENV !== "production") globalForDb.__kdwDb = db;
+globalForDb.__kdwDb = db;
 export { schema };

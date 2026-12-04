@@ -28,19 +28,19 @@ export default async function AdminDashboard() {
     getContent("admin.dashboard"), getContent("admin.shell"), getContent("seeker.home"), getContent("seeker.book"), getSettings(),
   ]);
   const now = new Date();
-  const open = count(ACTIVE);
-  const waiting = count(waitingWhere());
-  const unassigned = count(and(eq(R.status, "OPEN"), isNull(R.helperId)));
-  const urgent = count(and(eq(R.status, "OPEN"), eq(R.kind, "URGENT_CALLBACK")));
-  const helpersOnDuty = db.select({ n: sql<number>`count(*)` }).from(schema.users).where(and(eq(schema.users.role, "HELPER"), eq(schema.users.availability, "ON_DUTY"))).get()?.n ?? 0;
-  const helpersTotal = db.select({ n: sql<number>`count(*)` }).from(schema.users).where(eq(schema.users.role, "HELPER")).get()?.n ?? 0;
-  const mood = moodWeek();
-  const weekly = weeklyRequests();
+  const open = await count(ACTIVE);
+  const waiting = await count(waitingWhere());
+  const unassigned = await count(and(eq(R.status, "OPEN"), isNull(R.helperId)));
+  const urgent = await count(and(eq(R.status, "OPEN"), eq(R.kind, "URGENT_CALLBACK")));
+  const helpersOnDuty = (await db.select({ n: sql<number>`count(*)` }).from(schema.users).where(and(eq(schema.users.role, "HELPER"), eq(schema.users.availability, "ON_DUTY"))).get())?.n ?? 0;
+  const helpersTotal = (await db.select({ n: sql<number>`count(*)` }).from(schema.users).where(eq(schema.users.role, "HELPER")).get())?.n ?? 0;
+  const mood = await moodWeek();
+  const weekly = await weeklyRequests();
   const needsCheck = await contactsNeedingCheck(settings.contactCheckDays);
-  const names = staffNames();
-  const openBy = openCountsByHelper();
-  const latest = db.select().from(R).orderBy(desc(R.createdAt)).limit(5).all();
-  const onDuty = db.select().from(schema.users).where(and(eq(schema.users.role, "HELPER"), inArray(schema.users.availability, ["ON_DUTY"]))).all()
+  const names = await staffNames();
+  const openBy = await openCountsByHelper();
+  const latest = (await db.select().from(R).orderBy(desc(R.createdAt)).limit(5).all());
+  const onDuty = (await db.select().from(schema.users).where(and(eq(schema.users.role, "HELPER"), inArray(schema.users.availability, ["ON_DUTY"]))).all())
     .sort((a, b) => (openBy.get(b.id) ?? 0) - (openBy.get(a.id) ?? 0)).slice(0, 3);
   const activity = await recentActivity(null, 4);
   const me = names.get(user.id)?.name ?? "";

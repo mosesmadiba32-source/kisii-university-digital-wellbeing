@@ -29,8 +29,8 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
   const one = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string) : "");
   const [t, shell, s, helpersT] = await Promise.all([getContent("admin.settings"), getContent("admin.shell"), getSettings(), getContent("admin.helpers")]);
   const tab = (TABS as readonly string[]).includes(one("tab")) ? one("tab") : "general";
-  const staff = db.select().from(schema.users).where(inArray(schema.users.role, ["ADMIN", "HELPER"])).orderBy(schema.users.role, schema.users.displayName).all();
-  const invites = db.select().from(schema.staffInvites).where(and(isNull(schema.staffInvites.acceptedAt), gte(schema.staffInvites.expiresAt, new Date()))).all();
+  const staff = (await db.select().from(schema.users).where(inArray(schema.users.role, ["ADMIN", "HELPER"])).orderBy(schema.users.role, schema.users.displayName).all());
+  const invites = (await db.select().from(schema.staffInvites).where(and(isNull(schema.staffInvites.acceptedAt), gte(schema.staffInvites.expiresAt, new Date()))).all());
   const mains = mainAdminEmails();
   const activity = await recentActivity(["Settings"], 4);
   const kindOf = (u: (typeof staff)[number]) => (u.role === "ADMIN" ? "ADMIN" : u.helperType ?? "COUNSELLOR");

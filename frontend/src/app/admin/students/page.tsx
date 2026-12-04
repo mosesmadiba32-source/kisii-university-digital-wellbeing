@@ -27,25 +27,25 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
   const one = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string) : "");
   const [t, shell, home] = await Promise.all([getContent("admin.students"), getContent("admin.shell"), getContent("seeker.home")]);
   const seekers = eq(U.role, "SEEKER");
-  const n = (w: ReturnType<typeof and>) => db.select({ n: sql<number>`count(*)` }).from(U).where(w).get()?.n ?? 0;
+  const n = async (w: ReturnType<typeof and>) => (await db.select({ n: sql<number>`count(*)` }).from(U).where(w).get())?.n ?? 0;
   const week = new Date(nowMs() - 7 * 864e5);
 
   // Search by code: "STU-7F3A9C" or "7f3a9c" matches the start of the one-way code.
   const q = one("q").replace(/^stu-/i, "").replace(/[^0-9a-f]/gi, "").toLowerCase().slice(0, 12);
   const where = q ? and(seekers, like(U.subjectHash, `${q}%`)) : seekers;
-  const total = n(where);
+  const total = await n(where);
   const pages = Math.max(1, Math.ceil(total / PER_PAGE));
   const page = Math.min(Math.max(1, Number(one("page")) || 1), pages);
   const reqCount = sql<number>`(select count(*) from support_requests r where r.user_id = "users"."id")`;
-  const rows = db.select({ id: U.id, hash: U.subjectHash, provider: U.provider, createdAt: U.createdAt, lastSeenAt: U.lastSeenAt, blockedAt: U.blockedAt, blockedReason: U.blockedReason, requests: reqCount })
-    .from(U).where(where).orderBy(desc(U.lastSeenAt)).limit(PER_PAGE).offset((page - 1) * PER_PAGE).all();
+  const rows = (await db.select({ id: U.id, hash: U.subjectHash, provider: U.provider, createdAt: U.createdAt, lastSeenAt: U.lastSeenAt, blockedAt: U.blockedAt, blockedReason: U.blockedReason, requests: reqCount })
+    .from(U).where(where).orderBy(desc(U.lastSeenAt)).limit(PER_PAGE).offset((page - 1) * PER_PAGE).all());
 
   const code = one("code").toUpperCase();
-  const selected = code ? db.select({ id: U.id, hash: U.subjectHash, createdAt: U.createdAt, lastSeenAt: U.lastSeenAt, blockedAt: U.blockedAt, blockedReason: U.blockedReason, requests: reqCount })
-    .from(U).where(and(seekers, like(U.subjectHash, `${code.replace(/^STU-/, "").toLowerCase()}%`))).get() : undefined;
+  const selected = code ? (await db.select({ id: U.id, hash: U.subjectHash, createdAt: U.createdAt, lastSeenAt: U.lastSeenAt, blockedAt: U.blockedAt, blockedReason: U.blockedReason, requests: reqCount })
+    .from(U).where(and(seekers, like(U.subjectHash, `${code.replace(/^STU-/, "").toLowerCase()}%`))).get()) : undefined;
 
-  const mood = moodWeek();
-  const signups = weeklyCounts("users");
+  const mood = await moodWeek();
+  const signups = await weeklyCounts("users");
   const activity = await recentActivity(["Students"], 4);
   const lastActive = (d: Date) => {
     const days = Math.floor((nowMs() - d.getTime()) / 864e5);
@@ -61,10 +61,10 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
       <Flash text={one("err")} kind="error" />
 
       <div className="st-cards">
-        <StatCard tone="blue" icon="cap" value={n(seekers).toLocaleString("en")} label={t.cards.total} href="/admin/students" link={shell.viewDetails} />
-        <StatCard tone="green" icon="pulse" value={n(and(seekers, gte(U.lastSeenAt, week))).toLocaleString("en")} label={t.cards.active} href="/admin/students" link={shell.viewDetails} />
-        <StatCard tone="amber" icon="userPlus" value={n(and(seekers, gte(U.createdAt, startOfMonth()))).toLocaleString("en")} label={t.cards.new} href="/admin/students" link={shell.viewDetails} />
-        <StatCard tone="lavender" icon="lock" value={n(and(seekers, isNotNull(U.blockedAt)))} label={t.cards.blocked} href="/admin/activity?area=Students" link={shell.viewDetails} />
+        <StatCard tone="blue" icon="cap" value={(await n(seekers)).toLocaleString("en")} label={t.cards.total} href="/admin/students" link={shell.viewDetails} />
+        <StatCard tone="green" icon="pulse" value={(await n(and(seekers, gte(U.lastSeenAt, week)))).toLocaleString("en")} label={t.cards.active} href="/admin/students" link={shell.viewDetails} />
+        <StatCard tone="amber" icon="userPlus" value={(await n(and(seekers, gte(U.createdAt, startOfMonth())))).toLocaleString("en")} label={t.cards.new} href="/admin/students" link={shell.viewDetails} />
+        <StatCard tone="lavender" icon="lock" value={await n(and(seekers, isNotNull(U.blockedAt)))} label={t.cards.blocked} href="/admin/activity?area=Students" link={shell.viewDetails} />
       </div>
 
       <div className="st-grid st-grid-main">

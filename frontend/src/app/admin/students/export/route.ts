@@ -12,11 +12,11 @@ export async function GET() {
   for (let w = 11; w >= 0; w--) {
     const from = new Date(now - (w + 1) * 7 * DAY), to = new Date(now - w * 7 * DAY);
     const U = schema.users, C = schema.checkIns;
-    const created = db.select({ n: sql<number>`count(*)` }).from(U).where(and(eq(U.role, "SEEKER"), gte(U.createdAt, from), lt(U.createdAt, to))).get()?.n ?? 0;
-    const active = db.select({ n: sql<number>`count(distinct ${C.userId})` }).from(C).where(and(gte(C.createdAt, from), lt(C.createdAt, to))).get()?.n ?? 0;
-    const moods = MOODS.map((m) => db.select({ n: sql<number>`count(*)` }).from(C).where(and(eq(C.mood, m), gte(C.createdAt, from), lt(C.createdAt, to))).get()?.n ?? 0);
+    const created = (await db.select({ n: sql<number>`count(*)` }).from(U).where(and(eq(U.role, "SEEKER"), gte(U.createdAt, from), lt(U.createdAt, to))).get())?.n ?? 0;
+    const active = (await db.select({ n: sql<number>`count(distinct ${C.userId})` }).from(C).where(and(gte(C.createdAt, from), lt(C.createdAt, to))).get())?.n ?? 0;
+    const moods = await Promise.all(MOODS.map(async (m) => (await db.select({ n: sql<number>`count(*)` }).from(C).where(and(eq(C.mood, m), gte(C.createdAt, from), lt(C.createdAt, to))).get())?.n ?? 0));
     lines.push([from.toISOString().slice(0, 10), created, active, ...moods].join(","));
   }
-  audit(user.id, "export", undefined, { area: "Students", label: "Totals exported" });
+  await audit(user.id, "export", undefined, { area: "Students", label: "Totals exported" });
   return new Response(lines.join("\n"), { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": 'attachment; filename="student-totals.csv"', "Cache-Control": "no-store" } });
 }

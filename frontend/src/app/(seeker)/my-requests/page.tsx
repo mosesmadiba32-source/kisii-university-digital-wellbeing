@@ -15,12 +15,12 @@ export const metadata: Metadata = { title: "My Requests | Kisii University Digit
 export default async function MyRequestsPage() {
   const user = await requireUser("/my-requests");
   const [r, book, footer, shell] = await Promise.all([getContent("seeker.requests"), getContent("seeker.book"), getContent("seeker.footer"), getContent("admin.shell")]);
-  const rows = db
+  const rows = (await db
     .select({ id: schema.supportRequests.id, refNo: schema.supportRequests.refNo, kind: schema.supportRequests.kind, mode: schema.supportRequests.mode, status: schema.supportRequests.status, createdAt: schema.supportRequests.createdAt })
     .from(schema.supportRequests)
     .where(eq(schema.supportRequests.userId, user.id))
     .orderBy(desc(schema.supportRequests.createdAt))
-    .all();
+    .all());
   return (
     <main>
       <div className="sk-formpage">

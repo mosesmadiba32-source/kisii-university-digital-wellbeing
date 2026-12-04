@@ -21,12 +21,12 @@ export async function GET(req: NextRequest) {
   const asked = req.nextUrl.searchParams.get("role");
   const role: Role = asked === "ADMIN" || asked === "HELPER" ? asked : "SEEKER";
   const n = Math.min(5, Math.max(1, Number(req.nextUrl.searchParams.get("n")) || 1));
-  const user = upsertUser("dev", `test-${role.toLowerCase()}-${n}`, null);
+  const user = await upsertUser("dev", `test-${role.toLowerCase()}-${n}`, null);
   if (role !== "SEEKER") {
-    db.update(schema.users)
+    (await db.update(schema.users)
       .set({ role, displayName: TEST_NAMES[role][n - 1], helperType: role === "HELPER" ? (n === 2 ? "PEER" : "COUNSELLOR") : null, staffEmail: `${role.toLowerCase()}${n}@test.local` })
       .where(eq(schema.users.id, user.id))
-      .run();
+      .run());
   }
   const { token, expires } = await createSession(user.id);
   const res = NextResponse.redirect(new URL(safeNext(req.nextUrl.searchParams.get("next"), role), req.url));

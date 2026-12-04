@@ -17,7 +17,7 @@ export async function createSession(userId: string): Promise<{ token: string; ex
   const { security } = await getSettings();
   const token = randomToken();
   const expires = new Date(Date.now() + security.sessionDays * 24 * 60 * 60 * 1000);
-  db.insert(schema.sessions).values({ id: sha256(token), userId, expiresAt: expires }).run();
+  (await db.insert(schema.sessions).values({ id: sha256(token), userId, expiresAt: expires }).run());
   return { token, expires };
 }
 
@@ -37,16 +37,16 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
   if (!token) return null;
   await io(); // database read and current time below: request-time only (Cache Components)
-  const row = db
+  const row = (await db
     .select({ id: schema.users.id, role: schema.users.role, blockedAt: schema.users.blockedAt, displayName: schema.users.displayName, lastSeenAt: schema.users.lastSeenAt })
     .from(schema.sessions)
     .innerJoin(schema.users, eq(schema.users.id, schema.sessions.userId))
     .where(and(eq(schema.sessions.id, sha256(token)), gt(schema.sessions.expiresAt, new Date())))
-    .get();
+    .get());
   if (!row) return null;
   // "Last Active" on the admin Students page: updated at most once every 10 minutes.
   if (Date.now() - row.lastSeenAt.getTime() > 10 * 60 * 1000) {
-    db.update(schema.users).set({ lastSeenAt: new Date() }).where(eq(schema.users.id, row.id)).run();
+    (await db.update(schema.users).set({ lastSeenAt: new Date() }).where(eq(schema.users.id, row.id)).run());
   }
   return { id: row.id, role: row.role, blocked: row.blockedAt !== null, displayName: row.displayName };
 }
@@ -69,21 +69,21 @@ export async function requireRole(role: "ADMIN" | "HELPER", nextPath: string): P
 }
 
 export async function destroySession(token: string | undefined) {
-  if (token) db.delete(schema.sessions).where(eq(schema.sessions.id, sha256(token))).run();
+  if (token) (await db.delete(schema.sessions).where(eq(schema.sessions.id, sha256(token))).run());
 }
 
-export function deleteExpiredSessions() {
-  db.delete(schema.sessions).where(lt(schema.sessions.expiresAt, new Date())).run();
+export async function deleteExpiredSessions() {
+  (await db.delete(schema.sessions).where(lt(schema.sessions.expiresAt, new Date())).run());
 }
 
 export type AuditEntry = { area?: string; label?: string; before?: string | null; after?: string | null };
 
 /** Adds one line to the activity log. Never pass message text or anything that identifies a student. */
-export function audit(actorId: string | null, action: string, target?: string, entry: AuditEntry = {}) {
+export async function audit(actorId: string | null, action: string, target?: string, entry: AuditEntry = {}) {
   const cut = (v?: string | null) => (v == null ? null : v.length > 500 ? `${v.slice(0, 497)}...` : v);
-  db.insert(schema.auditLog)
+  (await db.insert(schema.auditLog)
     .values({ actorId, action, target, area: entry.area ?? null, label: cut(entry.label), before: cut(entry.before), after: cut(entry.after) })
-    .run();
+    .run());
 }
 
 /** Only allow redirects to our own pages. Empty means "decide by role". */

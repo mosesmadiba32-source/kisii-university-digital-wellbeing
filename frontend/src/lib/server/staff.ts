@@ -11,8 +11,8 @@ import type { ShellProps } from "@/components/staff/StaffShell";
 
 export async function shellProps(area: "admin" | "helper", user: CurrentUser): Promise<Omit<ShellProps, "children">> {
   const [admin, helper, settings, urgent] = await Promise.all([getContent("admin.shell"), getContent("helper.shell"), getSettings(), getUrgentSupport()]);
-  const me = db.select({ name: schema.users.displayName, photo: schema.users.photoUrl }).from(schema.users).where(eq(schema.users.id, user.id)).get();
-  const notes = db.select().from(schema.notifications).where(eq(schema.notifications.userId, user.id)).orderBy(desc(schema.notifications.createdAt)).limit(15).all();
+  const me = (await db.select({ name: schema.users.displayName, photo: schema.users.photoUrl }).from(schema.users).where(eq(schema.users.id, user.id)).get());
+  const notes = (await db.select().from(schema.notifications).where(eq(schema.notifications.userId, user.id)).orderBy(desc(schema.notifications.createdAt)).limit(15).all());
   const isAdmin = area === "admin";
   return {
     areaTitle: isAdmin ? admin.areaTitle : helper.areaTitle,
@@ -30,10 +30,10 @@ export async function shellProps(area: "admin" | "helper", user: CurrentUser): P
 }
 
 /** Display names of staff by id (for tables and the activity log). */
-export function staffNames(): Map<string, { name: string; role: string; helperType: string | null; photo: string | null }> {
-  const rows = db.select({ id: schema.users.id, name: schema.users.displayName, role: schema.users.role, helperType: schema.users.helperType, photo: schema.users.photoUrl })
-    .from(schema.users).where(eq(schema.users.role, "HELPER")).all()
-    .concat(db.select({ id: schema.users.id, name: schema.users.displayName, role: schema.users.role, helperType: schema.users.helperType, photo: schema.users.photoUrl })
-      .from(schema.users).where(eq(schema.users.role, "ADMIN")).all());
+export async function staffNames(): Promise<Map<string, { name: string; role: string; helperType: string | null; photo: string | null }>> {
+  const rows = (await db.select({ id: schema.users.id, name: schema.users.displayName, role: schema.users.role, helperType: schema.users.helperType, photo: schema.users.photoUrl })
+    .from(schema.users).where(eq(schema.users.role, "HELPER")).all())
+    .concat((await db.select({ id: schema.users.id, name: schema.users.displayName, role: schema.users.role, helperType: schema.users.helperType, photo: schema.users.photoUrl })
+      .from(schema.users).where(eq(schema.users.role, "ADMIN")).all()));
   return new Map(rows.map((r) => [r.id, { name: r.name ?? "Staff", role: r.role, helperType: r.helperType, photo: r.photo }]));
 }

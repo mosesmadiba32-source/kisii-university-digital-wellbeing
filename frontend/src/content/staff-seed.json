@@ -678,7 +678,7 @@
     "messagePlaceholder": "Write the update. Keep it short and supportive.",
     "send": "Send to {n} Subscribers",
     "sendNote": "Each email includes an unsubscribe link.",
-    "mailOff": "Email sending is not set up yet. Add SMTP_URL and MAIL_FROM to the server settings (manual section 9).",
+    "mailOff": "Email sending is not set up yet. Add SMTP_URL and MAIL_FROM to the Vercel environment variables (see DEPLOY.md).",
     "sent": "Update sent to {n} subscribers.",
     "activityTitle": "Recent Activity",
     "errors": {
@@ -808,7 +808,7 @@
     "google": "Google Sign-in",
     "kisii": "Kisii University Login",
     "connected": "Connected",
-    "notConnected": "Not connected: add the Google keys to the server settings (manual section 9)",
+    "notConnected": "Not connected: add the Google keys to the Vercel environment variables (see DEPLOY.md)",
     "waitingIt": "Waiting for university IT",
     "signinNote": "Passwords are never stored. Students are saved only as a private code.",
     "privacyTitle": "Privacy & Data",

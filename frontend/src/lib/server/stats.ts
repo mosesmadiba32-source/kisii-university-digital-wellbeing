@@ -7,7 +7,7 @@ import { MOODS, REQUEST_KINDS } from "@/db/schema";
 const DAY = 24 * 60 * 60 * 1000;
 const R = schema.supportRequests;
 
-export const count = (where: ReturnType<typeof and>) => db.select({ n: sql<number>`count(*)` }).from(R).where(where).get()?.n ?? 0;
+export const count = async (where: ReturnType<typeof and>) => (await db.select({ n: sql<number>`count(*)` }).from(R).where(where).get())?.n ?? 0;
 
 /** Not touched for 24 hours: still unassigned, or assigned but the helper has not replied. */
 export function waitingWhere(now = Date.now()) {
@@ -20,9 +20,9 @@ export function startOfMonth(now = new Date()) {
 }
 
 /** 8 weekly buckets ending today: labels W1..W8 and counts per request type. */
-export function weeklyRequests(weeks = 8, now = Date.now()) {
+export async function weeklyRequests(weeks = 8, now = Date.now()) {
   const start = now - weeks * 7 * DAY;
-  const rows = db.select({ kind: R.kind, createdAt: R.createdAt }).from(R).where(gte(R.createdAt, new Date(start))).all();
+  const rows = (await db.select({ kind: R.kind, createdAt: R.createdAt }).from(R).where(gte(R.createdAt, new Date(start))).all());
   const series = Object.fromEntries(REQUEST_KINDS.map((k) => [k, Array(weeks).fill(0) as number[]]));
   for (const r of rows) {
     const i = Math.min(weeks - 1, Math.floor((r.createdAt.getTime() - start) / (7 * DAY)));
@@ -31,27 +31,27 @@ export function weeklyRequests(weeks = 8, now = Date.now()) {
   return { labels: Array.from({ length: weeks }, (_, i) => `W${i + 1}`), series };
 }
 
-export function weeklyCounts(table: "users" | "subscribers", weeks = 8, now = Date.now()) {
+export async function weeklyCounts(table: "users" | "subscribers", weeks = 8, now = Date.now()) {
   const start = now - weeks * 7 * DAY;
   const rows = table === "users"
-    ? db.select({ at: schema.users.createdAt }).from(schema.users).where(and(eq(schema.users.role, "SEEKER"), gte(schema.users.createdAt, new Date(start)))).all()
-    : db.select({ at: schema.subscribers.createdAt }).from(schema.subscribers).where(gte(schema.subscribers.createdAt, new Date(start))).all();
+    ? (await db.select({ at: schema.users.createdAt }).from(schema.users).where(and(eq(schema.users.role, "SEEKER"), gte(schema.users.createdAt, new Date(start)))).all())
+    : (await db.select({ at: schema.subscribers.createdAt }).from(schema.subscribers).where(gte(schema.subscribers.createdAt, new Date(start))).all());
   const values = Array(weeks).fill(0) as number[];
   for (const r of rows) values[Math.min(weeks - 1, Math.floor((r.at.getTime() - start) / (7 * DAY)))]++;
   return { labels: Array.from({ length: weeks }, (_, i) => `W${i + 1}`), values };
 }
 
 /** Check-ins in the last 7 days per mood, and the change from the 7 days before. */
-export function moodWeek(now = Date.now()) {
+export async function moodWeek(now = Date.now()) {
   const from = new Date(now - 7 * DAY);
-  const rows = db.select({ mood: schema.checkIns.mood, n: sql<number>`count(*)` }).from(schema.checkIns).where(gte(schema.checkIns.createdAt, from)).groupBy(schema.checkIns.mood).all();
+  const rows = (await db.select({ mood: schema.checkIns.mood, n: sql<number>`count(*)` }).from(schema.checkIns).where(gte(schema.checkIns.createdAt, from)).groupBy(schema.checkIns.mood).all());
   const by = Object.fromEntries(MOODS.map((m) => [m, 0])) as Record<(typeof MOODS)[number], number>;
   for (const r of rows) by[r.mood] = r.n;
   const total = Object.values(by).reduce((a, b) => a + b, 0);
-  const prev = db.select({ n: sql<number>`count(*)` }).from(schema.checkIns)
-    .where(and(gte(schema.checkIns.createdAt, new Date(now - 14 * DAY)), lt(schema.checkIns.createdAt, from))).get()?.n ?? 0;
-  const prevOverwhelmed = db.select({ n: sql<number>`count(*)` }).from(schema.checkIns)
-    .where(and(eq(schema.checkIns.mood, "OVERWHELMED"), gte(schema.checkIns.createdAt, new Date(now - 14 * DAY)), lt(schema.checkIns.createdAt, from))).get()?.n ?? 0;
+  const prev = (await db.select({ n: sql<number>`count(*)` }).from(schema.checkIns)
+    .where(and(gte(schema.checkIns.createdAt, new Date(now - 14 * DAY)), lt(schema.checkIns.createdAt, from))).get())?.n ?? 0;
+  const prevOverwhelmed = (await db.select({ n: sql<number>`count(*)` }).from(schema.checkIns)
+    .where(and(eq(schema.checkIns.mood, "OVERWHELMED"), gte(schema.checkIns.createdAt, new Date(now - 14 * DAY)), lt(schema.checkIns.createdAt, from))).get())?.n ?? 0;
   return { by, total, change: pct(total, prev), overwhelmedChange: pct(by.OVERWHELMED, prevOverwhelmed) };
 }
 
@@ -66,9 +66,9 @@ export const MOOD_COLORS: Record<(typeof MOODS)[number], string> = { GREAT: "#41
 export const ACTIVE = inArray(R.status, ["OPEN", "ASSIGNED", "IN_PROGRESS"]);
 
 /** Requests where the student wrote last (the helper owes a reply). */
-export function waitingForReply(helperId: string) {
-  return db.select({ id: R.id }).from(R)
+export async function waitingForReply(helperId: string) {
+  return (await db.select({ id: R.id }).from(R)
     .where(and(eq(R.helperId, helperId), eq(R.status, "IN_PROGRESS"),
-      sql`(select ${schema.requestMessages.sender} from ${schema.requestMessages} where ${schema.requestMessages.requestId} = ${R.id} order by ${schema.requestMessages.createdAt} desc limit 1) = 'STUDENT'`)).all().length;
+      sql`(select ${schema.requestMessages.sender} from ${schema.requestMessages} where ${schema.requestMessages.requestId} = ${R.id} order by ${schema.requestMessages.createdAt} desc limit 1) = 'STUDENT'`)).all()).length;
 }
 

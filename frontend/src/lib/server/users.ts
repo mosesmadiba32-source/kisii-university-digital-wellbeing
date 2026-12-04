@@ -14,25 +14,25 @@ export function mainAdminEmails(): string[] {
  * email is used ONLY to check ADMIN_EMAILS and staff invites. For students it is never stored.
  * A staff invite is used once: the first Google sign-in with that email before it expires.
  */
-export function upsertUser(provider: string, subject: string, email: string | null): { id: string; role: Role } {
+export async function upsertUser(provider: string, subject: string, email: string | null): Promise<{ id: string; role: Role }> {
   const hash = subjectHash(provider, subject);
   const lower = email?.toLowerCase() ?? null;
-  const existing = db.select().from(schema.users).where(eq(schema.users.subjectHash, hash)).get();
+  const existing = (await db.select().from(schema.users).where(eq(schema.users.subjectHash, hash)).get());
 
   if (lower && mainAdminEmails().includes(lower)) {
     const values = { role: "ADMIN" as const, staffEmail: lower, displayName: existing?.displayName ?? lower.split("@")[0], lastSeenAt: new Date() };
     if (existing) {
-      db.update(schema.users).set(values).where(eq(schema.users.id, existing.id)).run();
+      (await db.update(schema.users).set(values).where(eq(schema.users.id, existing.id)).run());
       return { id: existing.id, role: "ADMIN" };
     }
-    const created = db.insert(schema.users).values({ subjectHash: hash, provider, ...values }).returning().get();
+    const created = (await db.insert(schema.users).values({ subjectHash: hash, provider, ...values }).returning().get());
     return { id: created.id, role: "ADMIN" };
   }
 
   const invite = lower
-    ? db.select().from(schema.staffInvites)
+    ? (await db.select().from(schema.staffInvites)
         .where(and(eq(schema.staffInvites.email, lower), isNull(schema.staffInvites.acceptedAt), gt(schema.staffInvites.expiresAt, new Date())))
-        .get()
+        .get())
     : undefined;
 
   if (invite) {
@@ -43,22 +43,22 @@ export function upsertUser(provider: string, subject: string, email: string | nu
       helperType: invite.role === "HELPER" ? (invite.helperType ?? "COUNSELLOR") : null,
       lastSeenAt: new Date(),
     };
-    db.update(schema.staffInvites).set({ acceptedAt: new Date() }).where(eq(schema.staffInvites.email, invite.email)).run();
+    (await db.update(schema.staffInvites).set({ acceptedAt: new Date() }).where(eq(schema.staffInvites.email, invite.email)).run());
     let id: string;
     if (existing) {
-      db.update(schema.users).set(values).where(eq(schema.users.id, existing.id)).run();
+      (await db.update(schema.users).set(values).where(eq(schema.users.id, existing.id)).run());
       id = existing.id;
     } else {
-      id = db.insert(schema.users).values({ subjectHash: hash, provider, ...values }).returning().get().id;
+      id = (await db.insert(schema.users).values({ subjectHash: hash, provider, ...values }).returning().get()).id;
     }
-    db.insert(schema.auditLog).values({ actorId: id, action: "staff.accept", target: id, area: "Helpers", label: `${values.displayName} accepted invite` }).run();
+    (await db.insert(schema.auditLog).values({ actorId: id, action: "staff.accept", target: id, area: "Helpers", label: `${values.displayName} accepted invite` }).run());
     return { id, role: invite.role };
   }
 
   if (existing) {
-    db.update(schema.users).set({ lastSeenAt: new Date() }).where(eq(schema.users.id, existing.id)).run();
+    (await db.update(schema.users).set({ lastSeenAt: new Date() }).where(eq(schema.users.id, existing.id)).run());
     return { id: existing.id, role: existing.role };
   }
-  const created = db.insert(schema.users).values({ subjectHash: hash, provider }).returning().get();
+  const created = (await db.insert(schema.users).values({ subjectHash: hash, provider }).returning().get());
   return { id: created.id, role: created.role };
 }
