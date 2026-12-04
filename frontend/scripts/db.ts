@@ -22,7 +22,7 @@ const seed = { ...seekerSeed, ...staffSeed, ...siteSeed };
 const local = process.env.DATABASE_FILE ?? "./data/app.db";
 const url = process.env.TURSO_DATABASE_URL || `file:${local}`;
 if (url.startsWith("file:")) mkdirSync(path.dirname(local), { recursive: true });
-const client = createClient({ url, authToken: process.env.TURSO_AUTH_TOKEN || undefined });
+const client = createClient({ url, authToken: process.env.TURSO_DATABASE_TURSO_AUTH_TOKEN || process.env.TURSO_AUTH_TOKEN || undefined });
 const db = drizzle(client, { schema });
 const where = url.startsWith("file:") ? local : url.replace(/\/\/.*@/, "//");
 

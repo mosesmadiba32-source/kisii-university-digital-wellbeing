@@ -11,7 +11,7 @@ export function databaseUrl(): string {
 }
 
 function connect() {
-  const client = createClient({ url: databaseUrl(), authToken: process.env.TURSO_AUTH_TOKEN || undefined });
+  const client = createClient({ url: databaseUrl(), authToken: process.env.TURSO_DATABASE_TURSO_AUTH_TOKEN || process.env.TURSO_AUTH_TOKEN || undefined });
   return drizzle(client, { schema });
 }
 
